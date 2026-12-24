@@ -1,0 +1,135 @@
+// English copy for the parts modelled on public-service websites
+export default {
+  nav: { home: "Home", tracker: "Where is Santa?", services: "Services", letter: "Write to Santa", status: "Track your letter", news: "News", about: "About the Office", reindeer: "The eight reindeer", data: "Data", faq: "Questions", search: "Search", menu: "Menu", access: "Accessibility", policy: "Site policy" },
+  meta: {
+    services: ["Services", "Everything the North Pole Office can do for you: writing to Santa, tracking your letter and checking when he arrives. Open 24 to 26 December."],
+    status: ["Track your letter", "See how far your letter has got and when Santa’s reply is due. Open the reply here when it arrives."],
+    data: ["Data", "The winter 2026 flight plan: cities visited, distance flown, and visits by region and by hour."],
+    search: ["Search", "Search the North Pole Office website."],
+    menu: ["Menu", "Every page on the North Pole Office website, plus text size and snow settings."],
+    access: ["Accessibility", "What we aim for so that everyone can use this site, and what we have checked."],
+  },
+  ui: { size: "Text size", sizeN: "Standard", sizeL: "Large", search: "Search this site", searchGo: "Search", crumbs: "Breadcrumb", updated: "Updated", dept: "Team", side: "Related pages", all: "See all", replyBar: "You have a reply from Santa.", replyGo: "Open the reply", required: "Required", optional: "Optional", inq: "Who looks after this page", inqP: "The office has no telephone. If you need us, write a letter between 24 and 26 December." },
+  dept: { home: "General Office", tracker: "Flight Planning", services: "Letters Team", letter: "Letters Team", status: "Letters Team", news: "General Office", about: "General Office", reindeer: "Reindeer Team", data: "Flight Planning", faq: "General Office", search: "General Office", menu: "General Office", access: "General Office", policy: "General Office" },
+
+  hero: {
+    last: ["Our last day open this year.", "Letters are accepted until midnight tonight."],
+    closed: ["We are closed until next year.", "The next delivery is on the night of 24 December."],
+    toClose: "Until letters close", deskNow: "Letters",
+  },
+  notice: { label: "Important", h: "Beware of emails and calls claiming to be from Santa", p: "The North Pole Office never asks for your address, phone number, photos or money. The only links in our emails are to this site, and there are no attachments.", go: "Read the notice", id: "2026-12-24-notice" },
+  purpose: {
+    h: "Find by purpose",
+    items: [["letter", "Send a letter", "pen"], ["status", "Check for a reply", "mail"], ["tracker", "Find an arrival time", "map"], ["prep", "Prepare for Christmas Eve", "bed"], ["away", "Away from home or moved", "bag"], ["data", "See flight statistics", "bar"]],
+  },
+  days: {
+    h: "Three days in December", p: "The North Pole Office is open to the public on these three days of the year only.", today: "Today",
+    list: [
+      { d: 24, h: "Thursday 24 December", n: "Delivery day", t: [["Midnight", "Letter desk opens"], ["09:00 UTC", "Santa leaves the North Pole"], ["10:02 UTC", "First stop: Kiritimati"]] },
+      { d: 25, h: "Friday 25 December", n: "Christmas Day", t: [["After midnight", "Santa visits your part of the world"], ["All day", "Thank-you letters accepted"], ["12:00 UTC", "Santa is home"]] },
+      { d: 26, h: "Saturday 26 December", n: "Last day", t: [["Morning", "Lost property is sorted"], ["All day", "Replies to thank-you letters"], ["Midnight", "Office closes for the year"]] },
+    ], note: "Times without UTC are your local time.",
+  },
+  run: "Flight status",
+
+  services: {
+    h: "Services", lead: "Sending a letter is the only thing you need to do. Use the others as needed.",
+    listH: "All services", who: "For", time: "Takes", term: "Open", state: "Status", always: "Any time", period: "24 to 26 December", open: "Open", closed: "Closed", before: "Not open yet",
+    list: [
+      ["letter", "", "Write to Santa", "Send your requests or news. Santa reads the letter and replies.", "People aged 18 or over", "About 5 minutes", 1],
+      ["letter", "#thanks", "Send a thank-you letter", "For after you have received a present.", "People aged 18 or over", "About 3 minutes", 1],
+      ["status", "", "Track your letter", "See which stage your letter has reached and when the reply is due. Replies are collected here.", "Anyone who sent a letter", "About 1 minute", 0],
+      ["tracker", "", "Find an arrival time", "Choose a city to see when Santa is due.", "Anyone", "About 1 minute", 0],
+    ],
+    freeH: "No need to tell us", freeP: "You do not need to do anything in these cases.",
+    free: [["You are travelling or have moved", "He delivers to wherever you are staying that night.", "away"], ["Your home has no chimney", "Doors and windows are also used."], ["You have a pet", "He introduces himself before he comes in."], ["Your request has changed", "Send another letter. The latest one takes priority."], ["You will be up late", "He visits the neighbours first and comes back later."]],
+    flowH: "From your letter to the reply",
+    flow: [["Received", "The Letters Team issues a receipt number and a receipt."], ["Sorted", "The addressee and your location are confirmed."], ["Forwarded", "The letter is sent to the sleigh in flight."], ["Read", "Santa reads the whole letter."], ["Reply sent", "The reply is prepared at his next stop and postmarked with that city’s name."]],
+  },
+
+  form: {
+    steps: ["Enter", "Check", "Received"], stepLabel: "Steps",
+    lead: "Open from 24 to 26 December. {{n:Replies take 10 to 40 minutes.}}{{m:Replies are sent by email.}}",
+    adult: "I am 18 or over (required)", adultErr: "Confirm that you are 18 or over.",
+    next: "Continue", errH: "Please check your entries", errName: "Enter your name.", errOk: "Tick the box to agree.",
+    confH: "Check your letter", confP: "Check the details and submit.", fix: "Change", empty: "(not entered)", kind: "Kind of letter", paper: "Paper",
+    wayH: "How to receive the reply", way: ["By email", "Your letter goes from your own email to Santa’s AI assistant. The reply comes back to the same address."],
+    okH: "About replies by email", ok: "I have read the points above and agree.",
+    terms: ["“Send to Santa” opens an email with your letter already in it. Send it as it is.", "In the busy season, Santa’s AI assistant writes the replies for him, in order. At busy times a reply may take a while, or may not be possible.", "Your letter and address are received through an AI service provided by Meta. The North Pole Office is run independently of Meta."],
+    post: "Submit", postMail: "Send to Santa", sending: "Processing",
+    closedH: "Letters are closed", closedBefore: "Letters open at midnight on 24 December.", closedAfter: "Letters closed for the year on 26 December. Replies to letters already sent are on the tracking page.",
+    sendH: "Your letter arrives once you send the email", sendP: "Santa’s AI assistant receives the letter and writes the reply. If the email did not open, or you have not sent it yet, use this button.", sendGo: "Open the email", sendAlt: "If the button does not open an email", sendAltP: "Copy the address, subject and text into your own email and send it.", cTo: "Copy the address", cSub: "Copy the subject", cBody: "Copy the text", copied: "Copied.", copyNo: "Could not copy.", mailPreview: "Email can be sent from the published site.",
+    subject: "Letter to Santa Claus (receipt {no})", bodyHead: "Dear Santa Claus,", bodyName: "Name", bodyGoodW: "What I worked on this year", bodyGoodT: "What made me happy", bodyWish: "What I would like", bodyMsg: "Message", bodyNo: "Receipt number", bodyAdult: "The sender is 18 or over.",
+  },
+  slip: {
+    done: "Your letter has been received", h: "Receipt", no: "Receipt number", at: "Received", subj: "Subject", from: "From", by: "Reply by", eta: "Reply due", etaV: "about {time}", etaM: "Sent in order of arrival", dept: "Handled by", deptV: "Letters Team", stamp: "RECEIVED", office: "NORTH POLE",
+    way: { site: "This site", mail: "Email" }, kind: { wish: "Request to Santa Claus", thanks: "Thank-you to Santa Claus" },
+    note: "You can close this page while you wait for the reply.", noteM: "A short reply from Santa also appears on the tracking page at about {time}.", go: "Track your letter", save: "Save the receipt", again: "Send another letter",
+  },
+  status2: {
+    h: "Track your letter", lead: "Check the progress of letters sent from this device.",
+    none: "No letters have been sent from this device.", noneGo: "Write to Santa", findL: "Find by receipt number", findPh: "24-2107-0483", findGo: "Find", findNo: "That letter is not on this device. Check on the device you sent it from.",
+    steps: [["Received", "The Letters Team has received it."], ["Sorted", "The addressee and your location were confirmed."], ["Forwarded", "It was sent to the sleigh, then in flight near {via}.", "It was taken to Santa at the North Pole."], ["Read", "Santa is reading it."], ["Reply sent", "The reply prepared in {place} has arrived.", "The reply prepared at the North Pole has arrived.", "The reply prepared in flight has arrived."]],
+    wait: "Until your reply", readyH: "Your reply has arrived", open: "Open the reply", reopen: "Read the reply again", mine: "See my letter", eta: "due about {time}", mail: "The AI assistant is writing replies by email in order. If you have not sent your letter yet, use this button.", mailGo: "Open the email", del: "Remove from this device", delQ: "You will no longer be able to read the reply.", delYes: "Remove", delNo: "Cancel",
+    keep: "Letters and replies are stored only in this device’s browser. They cannot be recovered once removed.", markPole: "NORTH POLE", markAir: "IN FLIGHT", h2: "Receipt {no}",
+    tmpl: "Santa wrote this reply, working from the North Pole Office’s standard letters.",
+  },
+  care: {
+    h: "If you are struggling", p: "You do not have to handle this alone. A crisis line will listen, and you can stay anonymous.",
+    list: [["Find a helpline in your country", "findahelpline.com", "Free and confidential support, listed by country"]],
+    now: "If you are in immediate danger, call your local emergency number.",
+  },
+
+  news: {
+    h: "News", lead: "Announcements from the North Pole Office and notes from the winter.", cat: "Topic", all: "All", num: "North Pole Notice No. {n}", prev: "Earlier", next: "Later", back: "Back to all news", soon: "This notice has not been released yet.",
+    cats: { alert: "Important", run: "Flight", mail: "Letters", shop: "Workshop", deer: "Reindeer" },
+    items: [
+      { id: "2026-12-27-closed", from: "2026-12-27T00:00+09:00", d: "27 December 2026", c: "mail", h: "The office has closed for the year", p: ["We stopped accepting letters at the end of 26 December.", "Replies to letters already sent are on the tracking page. The next delivery is on the night of 24 December."], to: "status" },
+      { id: "2026-12-26-mitten", from: "2026-12-26T13:00+09:00", d: "26 December 2026", c: "shop", h: "Lost property: glove found", p: ["The glove Santa lost during the deliveries was between two blankets on the sleigh. Thank you to everyone who contacted us.", "We are also holding three biscuits of unknown ownership. If they are yours, please write to us."] },
+      { id: "2026-12-26-lastday", from: "2026-12-26T09:00+09:00", d: "26 December 2026", c: "mail", h: "Letters close at midnight tonight", p: ["We accept letters, including thank-you letters, until midnight tonight, your time.", "Every letter received by then will get a reply."], to: "letter" },
+      { id: "2026-12-25-home", from: "2026-12-25T21:00+09:00", d: "25 December 2026", c: "run", h: "Santa has returned to the North Pole", p: ["Santa and the eight reindeer landed at 12:00 UTC after visiting {N} cities in 27 hours.", "There were no accidents. One glove was lost."], to: "data" },
+      { id: "2026-12-25-japan", from: "2026-12-25T00:50+09:00", d: "25 December 2026", c: "run", h: "Deliveries in Japan are complete", p: ["Deliveries to eight cities in Japan were completed on schedule. Arrival times, in Japan time, were as follows.", "Santa is now heading west by way of Seoul."], table: [["Sapporo", "0:02"], ["Sendai", "0:08"], ["Tokyo", "0:14"], ["Nagoya", "0:20"], ["Osaka", "0:26"], ["Hiroshima", "0:32"], ["Fukuoka", "0:38"], ["Naha", "0:44"]], to: "tracker" },
+      { id: "2026-12-24-takeoff", from: "2026-12-24T18:00+09:00", d: "24 December 2026", c: "run", h: "Santa has left the North Pole", p: ["The sleigh took off at 09:00 UTC. The temperature was 24 degrees below zero, with a light wind and good visibility.", "Dasher, at the front, moved half a step before the signal. The flight was not affected."], to: "tracker" },
+      { id: "2026-12-24-notice", from: "2026-12-24T12:00+09:00", d: "24 December 2026", c: "alert", h: "Beware of emails and calls claiming to be from Santa", p: ["The North Pole Office never asks for your address, phone number, photos, money or passwords. We never telephone.", "We send email only to reply to a letter. The only links in our replies are to this site, and there are no attachments.", "If you receive anything else, delete it without replying."] },
+      { id: "2026-12-24-open", from: "2026-12-24T00:00+09:00", d: "24 December 2026", c: "mail", h: "Letters are now open", p: ["People aged 18 or over can write to Santa from 24 to 26 December.", "You get a receipt number when you submit, and you can follow progress on the tracking page. {{n:Replies take 10 to 40 minutes.}}{{m:Replies are sent by email in order of arrival.}}"], to: "letter" },
+      { id: "2026-12-23-sleigh", from: "2026-12-23T09:00+09:00", d: "23 December 2026", c: "run", h: "Results of the final sleigh inspection", p: ["All 48 bells and the reading lamp have been replaced. No faults were found. One spare blanket is on board."] },
+      { id: "2026-12-15-letters", from: "2026-12-15T09:00+09:00", d: "15 December 2026", c: "mail", h: "Volume of letters received", p: ["We have received more letters than in a normal year. The visitors’ sofa is out of use, so the Letters Team is working on the floor."] },
+      { id: "2026-12-10-health", from: "2026-12-10T09:00+09:00", d: "10 December 2026", c: "deer", h: "Results of the reindeer health check", p: ["All eight are in good health and fit to fly. Donner was found to have eaten too many carrot tops and has been given advice."], to: "reindeer" },
+      { id: "2026-12-01-route", from: "2026-12-01T09:00+09:00", d: "1 December 2026", c: "run", h: "Winter 2026 flight plan agreed", p: ["The route begins on the Pacific island of Kiritimati and ends in Pago Pago, American Samoa. It covers {N} cities.", "Full details are on the data page."], to: "data" },
+    ],
+  },
+
+  about: {
+    h: "About the North Pole Office", lead: "The North Pole Office is the body responsible for deliveries by Santa Claus, and for the flight planning, production and letters that go with them.",
+    toc: ["Overview", "A message from the Head", "Responsibilities", "Organisation and staff", "History", "The year’s work", "Similar services worldwide"],
+    ovH: "Overview",
+    ov: [["Name", "North Pole Office"], ["Head", "Santa Claus"], ["Location", "The North Pole (90° North)"], ["Purpose", "To deliver gifts on 24 and 25 December safely and reliably"], ["Destinations", "{N} cities (winter 2026)"], ["Structure", "Five departments, eleven teams"], ["Staff", "312 (as of 1 December)"], ["Vehicles", "One sleigh, eight reindeer"], ["Open to the public", "24 to 26 December each year"]],
+    helloH: "A message from the Head",
+    hello: ["Every year, from 24 to 25 December, the North Pole Office delivers gifts to homes around the world. In winter 2026 we plan to visit {N} cities in 27 hours.", "The delivery takes one night. Preparing for it takes a year. If production, testing, vehicle maintenance or reindeer training falls behind, we cannot arrive on time. Our work rests on every department finishing its part by the date set.", "On this site we publish flight information and statistics, and we accept letters. Adults seldom get the chance to write one. A few lines of news are enough. I look forward to reading them."], sign: "Santa Claus, Head of the North Pole Office",
+    dutyH: "Responsibilities", dutyP: "The North Pole Office is responsible for the following.",
+    duty: ["Planning the flight and carrying out deliveries.", "Publishing flight information and statistics.", "Receiving, sorting and replying to letters.", "Making, repairing and testing gifts.", "Maintaining the sleigh and caring for the reindeer.", "Safety during visits, and lost property."],
+    orgH: "Organisation and staff", orgP: "We have five departments, eleven teams and 312 staff. While the office is open to the public, everyone supports the Letters Team.", top: "Santa Claus, Head",
+    org: [["Administration (18)", [["General Office", "General affairs, publicity, enquiries, lost property"], ["Accounts", "Purchasing and postage"]]], ["Deliveries (46)", [["Flight Planning", "Flight plan, arrival times, flight information"], ["Loading", "Loading order and weight"]]], ["Communications (64)", [["Letters Team", "Receives, sorts and answers letters"], ["Stamps Team", "Stamps and postmarks"]]], ["Production (120)", [["Toys Team", "Makes and repairs toys"], ["Testing Team", "48-hour durability tests, safety checks"]]], ["Vehicles (64)", [["Maintenance", "Sleigh, bells and lights"], ["Reindeer Team", "Care, health checks, flight training"], ["Catering", "Staff meals and feed"]]]],
+    histH: "History", histP: "Key events concerning Santa Claus and the North Pole Office.",
+    hist: [["4th century", "Nicholas, Bishop of Myra in what is now Türkiye, is said to give gifts in secret to people in need."], ["From the 17th century", "The Dutch custom of Sinterklaas reaches North America. The name Santa Claus is said to come from it."], ["1823", "The poem “A Visit from St. Nicholas” appears in an American newspaper and names the eight reindeer."], ["1866", "A magazine illustration by Thomas Nast gives the North Pole as Santa’s address."], ["1897", "The New York newspaper The Sun answers an eight-year-old reader with an editorial stating that Santa Claus exists."], ["1955", "The organisation responsible for North American air defence begins tracking the flight on Christmas Eve. It has done so every year since."], ["2026", "This site opens, with letters and flight information for the public."]],
+  },
+  data: {
+    h: "Data", lead: "The winter 2026 flight plan in numbers.",
+    sumH: "Winter 2026 at a glance", stops: "Cities visited", stopsU: "", zones: "Different time offsets", zonesU: "", dist: "Distance flown", distU: "km", distN: "about {x} times around the Earth", time: "Time taken", timeU: "hours", timeN: "average speed about {v} km/h",
+    areaH: "Visits by region", hourH: "Visits by hour", hourP: "Cities visited in each hour, in UTC. The busiest hour starts at {h}:00, with {n}.", unit: "", hour: "",
+    extH: "Records", ext: { first: "First stop", last: "Last stop", north: "Furthest north", south: "Furthest south", leg: "Longest flight" }, legV: "{a} to {b}, {n} km", pole: "the North Pole",
+    csvH: "Open data", csvP: "Download every city’s name, position, time offset and arrival time as a CSV file. It is yours to use for school projects.", csv: "Flight plan data (CSV)",
+    howH: "How we worked it out", how: "Distances are the shortest path between cities on a sphere with a radius of 6,371 km, added together. They include the first leg from the North Pole and the flight home. Arrival times follow midnight on 25 December in each place.", table: "Show as a table",
+    regions: { pac: "Pacific and Oceania", ea: "East Asia", sea: "South-East Asia", sa: "South and Central Asia", me: "Middle East", eu: "Europe", af: "Africa", na: "North America", la: "Latin America" },
+  },
+
+  search: { h: "Search", lead: "Enter a word to search for.", ph: "letter, chimney, arrival time", found: "{n} pages match “{q}”.", none: "No page matches “{q}”. Try a shorter word.", hintH: "Popular searches", hints: ["reply", "chimney", "travelling", "reindeer", "arrival"] },
+  menu: {
+    h: "Menu", lead: "All pages and display settings.", setH: "Display settings", snow: "Snow", snowOn: "On", snowOff: "Off", lang: "Language",
+    groups: [["Information", [["tracker", "Current position and arrival times"], ["faq", "Chimneys, travel, replies"], ["search", "Search pages by word"]]], ["Services", [["services", "All services and how replies are prepared"], ["letter", "Open 24 to 26 December"], ["status", "Check your number and collect the reply"]]], ["North Pole Office", [["news", "Announcements and flight information"], ["about", "Overview, organisation, history"], ["reindeer", "Duties and biology"], ["data", "Flight statistics and open data"]]], ["This site", [["access", "Our approach and test results"], ["policy", "Personal data, disclaimer, copyright"]]]],
+  },
+  access: {
+    h: "Accessibility", lead: "We want this site to work for everyone, on any device.",
+    s: [["What we aim for", ["We build to level AA of WCAG 2.2."]], ["Features that help", ["You can change the text size and stop the falling snow.", "Everything works with a keyboard alone. If your device is set to reduce motion, animations are switched off."]], ["What we have checked", ["We tested every page with an automated tool (axe) on 24 December 2026.", "We have not yet tested with real screen readers or with users."]], ["Known limits", ["Letters are drawn as pictures, so we also provide the same words as text. The map does not read out exact positions. Please use the list of cities instead."]]],
+  },
+};
