@@ -109,7 +109,7 @@ export default {
       { h: "Letters", q: [
         ["Is it too late to write?", "Letters are accepted from 24 to 26 December. While he is in flight, we forward them to the sleigh.", "letter"],
         ["When will I get a reply?", "{{n:In 10 to 40 minutes. Replies are prepared at his next stop. You can follow progress on the tracking page.}}{{m:Replies by email are sent in order of arrival and may take a while at busy times. Separately, a short letter from Santa appears on the tracking page in 10 to 40 minutes.}}", "status"],
-        ["Who writes the replies?", "{{n:Santa writes them himself, working from the North Pole Office’s standard letters.}}{{m:As a rule, Santa writes them himself. The short letters on the tracking page are his. Replies by email are written for him by his AI assistant, because the office is open during his busiest season.}}", "policy"],
+        ["Who writes the replies?", "{{n:Santa writes them himself. During deliveries he writes at his next stop.}}{{m:As a rule, Santa writes them himself. The short letters on the tracking page are his. Replies by email are written for him by his AI assistant, because the office is open during his busiest season.}}", "policy"],
         ["I received something other than what I asked for.", "We consider both what you want and what suits you. Use it for a while, then tell us how it went."],
       ] },
       { h: "Santa and the reindeer", q: [

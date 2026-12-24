@@ -3,6 +3,7 @@ import { esc, globe, citySelect, pageHead, twoCol, crumbs, inquiry, more, headRo
 import { CITIES } from "../site/assets/js/cities.js";
 import { trip, clockAt } from "../site/assets/js/santa.js";
 import { stats } from "./stats.mjs";
+import { datasets } from "./opendata.mjs";
 
 const YEAR = 2026;
 const LOOK = {
@@ -15,7 +16,7 @@ const qa = (ctx, [q, a, to], i, h = "h3") => `<details class="qa" id="q${i}"><su
 const fmt = (t, c) => (t.lang === "ja" ? `${c.h}時${c.min}分` : `${String(c.h).padStart(2, "0")}:${String(c.min).padStart(2, "0")}`);
 const newsRow = (ctx, n) => `<li data-from="${n.from}" data-cat="${n.c}"><a href="${ctx.article(n.id)}"><time datetime="${n.from.slice(0, 10)}">${n.d}</time><span class="cat c-${n.c}">${ctx.t.news.cats[n.c]}</span><b>${n.h}</b></a></li>`;
 const care = (t, id) => `<section class="care" id="${id}" hidden><h2>${t.care.h}</h2><p>${t.care.p}</p><ul>${t.care.list.map(([n, v, w]) => `<li><span>${n}</span><b>${/^[\d-]+$/.test(v) ? `<a href="tel:${v.replace(/-/g, "")}">${v}</a>` : `<a href="https://${v}">${v}</a>`}</b><small>${w}</small></li>`).join("")}</ul><p>${t.care.now}</p></section>`;
-const mailBox = (t) => `<dialog class="mail" id="mail" aria-labelledby="mail-h"><div class="answer"><div><h2 id="mail-h" tabindex="-1">${t.letter.replyH}</h2><p>${t.letter.replyP}</p><p id="reply-by"></p><div class="acts"><button type="button" class="btn" id="saveR">${t.letter.saveR}</button><button type="button" class="btn ghost" id="printR">${t.letter.printR}</button><button type="button" class="btn ghost" id="mail-x">${t.close}</button></div><p class="hint" id="hintR" role="status"></p></div><canvas id="reply" width="1240" height="1754" role="img" aria-label="${esc(t.letter.replyH)}"></canvas><div class="sr" id="reply-t"></div></div></dialog>`;
+const mailBox = (t) => `<dialog class="mail" id="mail" aria-labelledby="mail-h"><div class="answer"><div><h2 id="mail-h" tabindex="-1">${t.letter.replyH}</h2><p>${t.letter.replyP}</p><div class="acts"><button type="button" class="btn" id="saveR">${t.letter.saveR}</button><button type="button" class="btn ghost" id="printR">${t.letter.printR}</button><button type="button" class="btn ghost" id="mail-x">${t.close}</button></div><p class="hint" id="hintR" role="status"></p></div><canvas id="reply" width="1240" height="1754" role="img" aria-label="${esc(t.letter.replyH)}"></canvas><div class="sr" id="reply-t"></div></div></dialog>`;
 const swatches = (t, name, pre) => Object.entries(t.letter.papers).map(([k, v], i) => `<label><input type="radio" name="${name}" id="${pre}-${k}" value="${k}"${i ? "" : " checked"}><span class="sw ${k}" aria-hidden="true"></span><span>${v}</span></label>`).join("");
 
 export const pages = {
@@ -39,7 +40,6 @@ export const pages = {
  <p class="b-cell r"><span id="b-lb">${t.status.first}</span><strong id="b-b">${CITIES[0][t.lang]}</strong></p>
 </div></div>
 <nav class="wrap pockets" aria-label="${H.pocketsLabel}">${["letter", "status", "tracker"].map((k, i) => [k, H.pockets[i]]).map(([k, h]) => `<a class="pocket" href="${href(k)}"><span class="flap" aria-hidden="true"></span><b>${h}</b></a>`).join("")}</nav>
-<div class="hem" aria-hidden="true"></div>
 </section>
 <p class="sr" id="live" aria-live="polite"></p>
 
@@ -80,7 +80,7 @@ export const pages = {
  <dl class="facts"><div><dt>${T.eta}</dt><dd id="f-eta"></dd></div><div><dt>${T.at}</dt><dd id="f-at"></dd></div><div><dt>${T.heading}</dt><dd id="f-to"></dd></div><div><dt>${T.done}</dt><dd id="f-n"></dd></div></dl></div>
  <figure class="globe">${globe(t)}</figure></div>
 <div class="belt scrub"><div class="wrap"><label for="scrub">${T.scrub}</label><input type="range" id="scrub" min="0" max="1620" step="1" value="0"><div class="scrub-row"><output id="scrub-o" for="scrub">${T.scrubLive}</output><button type="button" class="tool" id="scrub-x" hidden>${T.scrubNow}</button></div></div></div>
-<div class="hem" aria-hidden="true"></div></section><p class="sr" id="live" aria-live="polite"></p>
+</section><p class="sr" id="live" aria-live="polite"></p>
 <section class="band"><div class="wrap"><h2>${T.whyH}</h2><dl class="why">${T.why.map(([a, b], i) => `<div><dt><i class="key k${i}" aria-hidden="true"></i>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div></section>
 <section class="band night"><div class="wrap"><div class="listhead"><div><h2>${T.listH}</h2><p id="list-p"></p></div><div class="search"><label for="q">${T.search}</label><input type="search" id="q" placeholder="${T.searchPh}" autocomplete="off"></div></div>
 <p class="found" id="found" role="status"></p>
@@ -165,7 +165,7 @@ export const pages = {
 <section id="overview"><h2>${A.ovH}</h2>${dl(A.ov)}</section>
 <section id="message"><h2>${A.helloH}</h2><div class="hello"><div class="frame">${art.santa(A.alt)}</div><div>${A.hello.map((p) => `<p>${p}</p>`).join("")}<p class="signed">${A.sign}</p></div></div><h3 class="sub">${A.profH}</h3>${dl(A.prof)}</section>
 <section id="duties"><h2>${A.dutyH}</h2><p>${A.dutyP}</p><ol class="duty">${A.duty.map((x) => `<li>${x}</li>`).join("")}</ol></section>
-<section id="org"><h2>${A.orgH}</h2><p>${A.orgP}</p><div class="org"><p class="org-top">${A.top}</p><ul>${A.org.map(([d, l]) => `<li><h3>${d}</h3><dl>${l.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></li>`).join("")}</ul></div></section>
+<section id="org"><h2>${A.orgH}</h2><p>${A.orgP}</p><div class="org"><div class="org-in"><p class="org-top">${A.top.map((x) => `<span>${x}</span>`).join(" ")}</p><ul>${A.org.map(([d, l]) => `<li><h3>${d}</h3><ul>${l.map(([a, b]) => `<li><p><b>${a}</b><span>${b}</span></p></li>`).join("")}</ul></li>`).join("")}</ul></div></div></section>
 <section id="history"><h2>${A.histH}</h2><p>${A.histP}</p><dl class="prof hist">${A.hist.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></section>
 <section id="year"><h2>${A.yearH}</h2><p>${A.yearP}</p><ol class="year">${A.year.map(([m, d]) => `<li><b>${m}</b><p>${d}</p></li>`).join("")}</ol></section>
 <section id="world"><h2>${A.worldH}</h2><p>${A.worldP}</p><dl class="world">${A.world.map(([c, n, d]) => `<div><dt><small>${c}</small>${n}</dt><dd>${d}</dd></div>`).join("")}</dl></section>`, toc)}`;
@@ -190,7 +190,7 @@ export const pages = {
 <section><h2>${D.areaH}</h2><ul class="bars">${s.region.map(([k, n]) => `<li data-tip="${esc(D.regions[k])} ${n}${D.unit}"><span>${D.regions[k]}</span><i style="width:${((n / rmax) * 100).toFixed(1)}%"></i><b>${n}</b></li>`).join("")}</ul></section>
 <section><h2>${D.hourH}</h2><p>${D.hourP.replace("{h}", hrs[mi][0]).replace("{n}", max)}</p><div class="cols" role="img" aria-label="${esc(D.hourH)}">${hrs.map(([h, n], i) => `<div data-tip="${hl(h)} ${n}${D.unit}"><b>${i === mi ? n : ""}</b><i style="height:${((n / max) * 100).toFixed(1)}%"></i><span>${i % 3 ? "" : h}</span></div>`).join("")}</div>${tbl([D.hourH, D.stops], hrs.map(([h, n]) => [hl(h), n]))}</section>
 <section><h2>${D.extH}</h2><dl class="prof">${["first", "last", "north", "south"].map((k) => `<div><dt>${D.ext[k]}</dt><dd>${s[k][L]}${s[k][L] === s[k][L === "ja" ? "areaJa" : "areaEn"] ? "" : L === "ja" ? `（${s[k].areaJa}）` : `, ${s[k].areaEn}`}</dd></div>`).join("")}<div><dt>${D.ext.leg}</dt><dd>${D.legV.replace("{a}", nm(s.leg.a)).replace("{b}", nm(s.leg.b)).replace("{n}", nf(Math.round(s.leg.n)))}</dd></div></dl></section>
-<section><h2>${D.csvH}</h2><p>${D.csvP}</p>${ctx.preview ? "" : `<p><a class="btn ghost" href="${root}assets/data/route-${YEAR}.csv" download>${D.csv}</a></p>`}</section>
+<section><h2>${D.csvH}</h2><p>${D.csvP}</p><ul class="sets">${datasets(t, YEAR).map((s) => `<li><div><h3>${s.h}</h3><p>${s.d}</p><p class="fine">${s.name}<span class="cnt">${D.rows.replace("{n}", s.n)}</span></p></div>${ctx.preview ? "" : `<a class="btn ghost" href="${root}${s.path}" download="${s.name}">${D.dl}<span class="sr"> ${s.h}</span></a>`}</li>`).join("")}</ul></section>
 <section><h2>${D.howH}</h2><p>${D.how}</p></section>`)}`;
   },
 
@@ -224,6 +224,6 @@ export const pages = {
 
   e404(ctx) {
     const E = ctx.t.e404, X = ctx.en.e404;
-    return `<section class="coat phead lost"><canvas class="snow" aria-hidden="true"></canvas><div class="wrap duo"><div><h1>${E.h}</h1><p class="lead">${E.p}</p><p class="acts"><a class="btn light" href="${ctx.href("home")}">${E.home}</a><a class="btn line" href="${ctx.href("search")}">${ctx.t.nav.search}</a></p><div lang="en" class="lost-en"><p><b>${X.h}.</b> ${X.p}</p><p><a href="${ctx.root}en/${ctx.preview ? "index.html" : ""}">${X.home}</a></p></div></div><svg viewBox="-90 -60 190 110" class="lost-art" aria-hidden="true"><g filter="url(#r4)">${art.sleigh()}</g><defs><filter id="r4"><feMorphology in="SourceAlpha" operator="dilate" radius="3" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg></div><div class="hem" aria-hidden="true"></div></section>`;
+    return `<section class="coat phead lost"><canvas class="snow" aria-hidden="true"></canvas><div class="wrap duo"><div><h1>${E.h}</h1><p class="lead">${E.p}</p><p class="acts"><a class="btn light" href="${ctx.href("home")}">${E.home}</a><a class="btn line" href="${ctx.href("search")}">${ctx.t.nav.search}</a></p><div lang="en" class="lost-en"><p><b>${X.h}.</b> ${X.p}</p><p><a href="${ctx.root}en/${ctx.preview ? "index.html" : ""}">${X.home}</a></p></div></div><svg viewBox="-90 -60 190 110" class="lost-art" aria-hidden="true"><g filter="url(#r4)">${art.sleigh()}</g><defs><filter id="r4"><feMorphology in="SourceAlpha" operator="dilate" radius="3" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg></div></section>`;
   },
 };

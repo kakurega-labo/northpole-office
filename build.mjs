@@ -14,7 +14,7 @@ const { phrases } = await import("./site/assets/js/phrase.js");
 const { layout, PAGES, slug } = await import("./src/templates.mjs");
 const { pages } = await import("./src/pages.mjs");
 const { CITIES } = await import("./site/assets/js/cities.js");
-const { csv } = await import("./src/stats.mjs");
+const { datasets } = await import("./src/opendata.mjs");
 
 const preview = process.argv.includes("--preview");
 const out = new URL(preview ? "./preview/" : "./site/", import.meta.url).pathname;
@@ -93,7 +93,7 @@ for (const code of ["ja", "en"]) {
   }
 }
 for (const code of ["ja", "en"]) write(`assets/data/search-${code}.json`, JSON.stringify(index[code]));
-write("assets/data/route-2026.csv", csv(2026));
+for (const code of ["ja", "en"]) for (const d of datasets(T[code], 2026)) write(d.path, d.csv);
 
 /* ---------- 検索エンジンと端末向け / crawlers and devices ---------- */
 for (const code of ["ja", "en"]) {

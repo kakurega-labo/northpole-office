@@ -8,6 +8,8 @@ const DIR = { access: "accessibility" };
 export const slug = (k) => (k === "home" ? "" : (DIR[k] || k) + "/");
 /** 親ページ(パンくずと、ナビの現在地に使う) / parent page, used for breadcrumbs and navigation */
 export const PARENT = { letter: "services", status: "services", reindeer: "about", article: "news" };
+// 足元のすぐ上に色の帯が来るページ。白い毛の代わりに、その色でつなぐ / pages whose last band is coloured
+const EDGE = { home: "lamp", tracker: "night", reindeer: "forest", e404: "coat" };
 const NAV = ["tracker", "services", "news", "about", "data", "faq"];
 const TAB = { home: "home", tracker: "tracker", letter: "letter", status: "letter", services: "letter", faq: "faq" };
 const SIDE = { services: ["letter", "status", "tracker", "faq"], status: ["services", "letter", "faq"], about: ["reindeer", "data", "news", "access"], data: ["tracker", "about", "news"], news: ["status", "data", "about"], article: ["news", "letter", "status"], faq: ["services", "letter", "status", "tracker"], policy: ["access", "menu"], access: ["policy", "menu"], search: ["menu", "faq"] };
@@ -52,7 +54,7 @@ export function crumbs(ctx, page, last) {
 /** 下層ページの見出し。パンくず、題名、更新日、担当 / page header with breadcrumb, title, date and team */
 export function pageHead(ctx, page, h, lead, extra = "", metaRow = "") {
   const { t } = ctx, team = t.dept[page] || t.dept.news;
-  return `<section class="coat phead"><div class="wrap">${crumbs(ctx, page, page === "article" ? h : "")}<h1>${h}</h1>${lead ? `<p class="lead">${lead}</p>` : ""}${extra}${metaRow || `<dl class="pmeta"><div><dt>${t.ui.updated}</dt><dd>${UPDATED[t.lang]}</dd></div><div><dt>${t.ui.dept}</dt><dd>${team}</dd></div></dl>`}</div><div class="hem" aria-hidden="true"></div></section>`;
+  return `<section class="coat phead"><div class="wrap">${crumbs(ctx, page, page === "article" ? h : "")}<h1>${h}</h1>${lead ? `<p class="lead">${lead}</p>` : ""}${extra}${metaRow || `<dl class="pmeta"><div><dt>${t.ui.updated}</dt><dd>${UPDATED[t.lang]}</dd></div><div><dt>${t.ui.dept}</dt><dd>${team}</dd></div></dl>`}</div></section>`;
 }
 export function inquiry(ctx, page, team) {
   const { t } = ctx, d = team || t.dept[page] || t.dept.news;
@@ -98,7 +100,7 @@ ${["e404", "status", "search"].includes(page) ? '<meta name="robots" content="no
 <meta property="og:title" content="${esc(full)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:locale" content="${t.locale}">
-<meta property="og:image" content="${base || ""}/assets/img/ogp-${t.lang}.png">
+<meta property="og:image" content="${base || ""}/assets/img/office-${t.lang}.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(t.site)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
@@ -119,7 +121,7 @@ ${wall}<script src="${root}assets/js/boot.js"></script>
 </div><nav class="nav" aria-label="${t.navLabel}"><ul class="wrap">${NAV.map(navLi).join("")}</ul></nav></header>
 <div class="topbar reply" id="replybar" role="status" hidden><p>${t.ui.replyBar} <a href="${href("status")}">${t.ui.replyGo}</a></p></div>
 <main id="main">${body}</main>
-<footer class="foot"><div class="wrap foot-in">
+<footer class="foot${EDGE[page] ? ` on-${EDGE[page]}` : ""}"><div class="wrap foot-in">
 <div class="foot-id"><p class="brand">${art.buckle()}<span><b>${t.siteA}</b><small>${t.siteB}</small></span></p><address>${t.footer.addr}</address><p>${t.footer.hours}</p></div>
 <nav id="footnav" class="foot-nav" aria-label="${t.footLabel}">${t.menu.groups.map(([h, l]) => `<section><h2>${h}</h2><ul>${l.map(([k]) => li(k)).join("")}</ul></section>`).join("")}</nav>
 <div class="foot-tools"><a class="link" href="${href("menu")}">${t.footer.map}</a><a class="link" href="${otherHref}" hreflang="${o.code}" lang="${o.code}">${o.label}</a><a class="link" href="#main">${t.footer.top}</a></div>

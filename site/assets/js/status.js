@@ -36,7 +36,7 @@ const stampFor = (e) => { const p = e.plan, d = clockAt(p.ready, e.off), y = new
 function show(cv, paper, b, m, alt) { const go = () => draw(cv, paper, b, m); go(); ready(b.map((x) => x.s).join("") + m.label).then(go); cv.setAttribute("aria-label", alt); $("reply-t").replaceChildren(...b.map((x) => { const p = document.createElement("p"); p.textContent = x.s; return p; })); }
 function open(no) {
   const e = all().find((x) => x.no === no); if (!e) return; cur = e;
-  const r = e.reply || compose(e, e.plan, e.no, e.lang, e.off); $("reply-by").innerHTML = r.hard ? "" : S.tmpl;
+  const r = e.reply || compose(e, e.plan, e.no, e.lang, e.off);
   const b = [{ t: "title", s: r.hi }, ...r.paras.map((s, i) => ({ t: "body", s, gap: i ? 0.4 : 0 })), { t: "sign", s: r.sign, gap: 0.5 }, ...(r.ps ? [{ t: "ps", s: r.ps, gap: 0.35 }] : [])];
   show($("reply"), "coat", b, stampFor(e), plain(S.letterH)); $("mail-h").innerHTML = S.letterH; $("mail").dataset.kind = "reply"; $("hintR").textContent = "";
   $("mail").showModal(); $("mail").scrollTop = 0; $("mail-h").focus({ preventScroll: true });
@@ -46,7 +46,7 @@ function mine(no) {
   const e = all().find((x) => x.no === no); if (!e) return; cur = e; const wish = e.kind === "wish", b = [{ t: "title", s: c.to }], put = (l, s) => s && b.push({ t: "label", s: l, gap: 0.35 }, { t: "body", s });
   put(wish ? c.goodW : c.goodT, e.good); if (wish && e.wishes.length) put(c.wish, e.wishes.join("\n")); put(c.msg, e.msg); b.push({ t: "sign", s: fill(c.from, { name: e.name }), gap: 0.5 });
   const d = clockAt(e.plan.at, e.off); show($("reply"), e.paper, b, { label: c.mark, date: `${new Date(e.plan.at).getFullYear()}.${d.m}.${d.d}` }, plain(S.mine));
-  $("mail-h").textContent = K.prev; $("reply-by").textContent = ""; $("mail").dataset.kind = "mine"; $("hintR").textContent = ""; $("mail").showModal(); $("mail-h").focus({ preventScroll: true });
+  $("mail-h").textContent = K.prev; $("mail").dataset.kind = "mine"; $("hintR").textContent = ""; $("mail").showModal(); $("mail-h").focus({ preventScroll: true });
 }
 box.addEventListener("click", (ev) => { if (preview && ev.target.closest("[data-send]")) return ev.preventDefault(); const b = ev.target.closest("button"); if (!b) return; if (b.dataset.open) open(b.dataset.open); if (b.dataset.mine) mine(b.dataset.mine); if (b.dataset.del) { cur = b.dataset.del; $("del").showModal(); $("del").focus(); } });
 $("del-y").onclick = () => { remove(cur); $("del").close(); filter = ""; paint(true); office(); }; $("del-n").onclick = () => $("del").close();

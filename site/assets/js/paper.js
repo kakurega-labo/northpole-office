@@ -20,7 +20,7 @@ function fur(g, y, down) {
 const PAPER = {
   coat(g) {
     g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); g.fillStyle = C.coat; g.fillRect(0, 0, W, 214); g.fillRect(0, H - 120, W, 120);
-    g.fillStyle = C.ink; g.fillRect(0, 62, W, 74); buckle(g, W / 2, 99, 112); fur(g, 222); fur(g, H - 124);
+    g.fillStyle = C.ink; g.fillRect(0, 86, W, 74); buckle(g, W / 2, 123, 112); fur(g, 0); fur(g, H - 124);
     return { x: 130, y: 330, w: W - 260, h: H - 330 - 210, line: "#EBD3D3", accent: C.coat, mark: C.coat, my: 372 };
   },
   night(g) {
