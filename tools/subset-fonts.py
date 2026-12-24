@@ -50,5 +50,5 @@ for i, ch in enumerate(chunks):
         if rs and rs[-1][1] == c - 1: rs[-1][1] = c
         else: rs.append([c, c])
     ur = ",".join(f"U+{a:X}" if a == b else f"U+{a:X}-{b:X}" for a, b in rs)
-    css += f'@font-face{{font-family:"BIZ UD Letter";src:url(../fonts/letter-{i}.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:{ur}}}\n'
+    css += f'@font-face{{font-family:"BIZ UD Letter";src:url(../fonts/letter-{i}.woff2?v=2) format("woff2");font-weight:400;font-display:swap;unicode-range:{ur}}}\n'
 open(ROOT + "/site/assets/css/letter-font.css", "w").write("/* tools/subset-fonts.py が自動で書き出すファイル / generated file */\n" + css)

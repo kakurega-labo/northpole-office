@@ -29,7 +29,7 @@ function paint() {
   if (live) set("live", st.next ? `${S.next} ${nm(st.next)}` : "");
 }
 range.addEventListener("input", () => { live = false; paint(); });
-$("scrub-x").onclick = () => { live = true; paint(); range.focus(); };
+$("scrub-x").onclick = (e) => { live = true; paint(); if (!e.detail) range.focus(); };
 onCity(paint);
 $("q").addEventListener("input", () => {
   const q = $("q").value.trim(), k = norm(q); let n = 0;

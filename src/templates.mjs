@@ -98,14 +98,14 @@ ${["e404", "status", "search"].includes(page) ? '<meta name="robots" content="no
 <meta property="og:title" content="${esc(full)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:locale" content="${t.locale}">
-<meta property="og:image" content="${base || ""}/assets/img/og-${t.lang}.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="${base || ""}/assets/img/ogp-${t.lang}.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(t.site)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="${root}assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${root}assets/img/icon-180.png">
-${preview ? "" : `<link rel="manifest" href="${root}assets/site-${t.lang}.webmanifest">\n`}<link rel="preload" href="${root}assets/fonts/${t.lang === "ja" ? "bizud-400" : "publicsans"}.woff2" as="font" type="font/woff2" crossorigin>
+${preview ? "" : `<link rel="manifest" href="${root}assets/site-${t.lang}.webmanifest">\n`}<link rel="preload" href="${root}assets/fonts/${t.lang === "ja" ? "bizud-400" : "publicsans"}.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/css/style.css">
 ${wall}<script src="${root}assets/js/boot.js"></script>
 </head>

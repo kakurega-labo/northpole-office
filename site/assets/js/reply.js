@@ -28,23 +28,25 @@ const TOPIC = {
   rest: /休み|休暇|連休|有給|睡眠|眠り|寝たい|休息|ゆっくり|時間|holiday|day off|weekend|sleep|rest|time off|break/i,
   money: /お金|宝くじ|ボーナス|賞与|給料|昇給|年収|貯金|投資|money|lottery|bonus|raise|salary|savings/i,
   work: /仕事|転職|昇進|内定|就職|独立|開業|人員|予算|定時|残業|job|promotion|career|business|budget/i,
-  love: /恋人|結婚|彼女|彼氏|出会い|パートナー|婚|girlfriend|boyfriend|partner|marriage|love|date/i,
+  love: /恋人|結婚|彼女|彼氏|出会い|パートナー|婚|girlfriend|boyfriend|partner|marriage|\blove\b|\bdate\b/i,
   pet: /犬|猫|いぬ|ねこ|ペット|puppy|kitten|\bdog\b|\bcat\b|\bpet\b/i,
   travel: /旅行|温泉|航空券|海外|ホテル|travel|trip|hot spring|flight|hotel/i,
-  gear: /カメラ|パソコン|PC|スマホ|iPhone|イヤホン|時計|家電|掃除機|冷蔵庫|洗濯機|テレビ|タブレット|camera|laptop|computer|phone|headphones|watch|appliance|vacuum|tv\b/i,
+  gear: /カメラ|パソコン|\bPC\b|スマホ|iPhone|イヤホン|時計|家電|掃除機|冷蔵庫|洗濯機|テレビ|タブレット|camera|laptop|computer|phone|headphones|\bwatch\b|appliance|vacuum|tv\b/i,
   game: /ゲーム|スイッチ|switch|プレステ|フィギュア|カード|パズル|game|console|puzzle/i,
-  book: /本|漫画|小説|図鑑|雑誌|book|novel|comic/i,
-  food: /肉|寿司|ケーキ|酒|ワイン|日本酒|ビール|チョコ|コーヒー|菓子|steak|sushi|cake|wine|beer|whisky|chocolate|coffee/i,
+  book: /(^|[^日基見])本(?![当気州社部棚物人])|漫画|小説|図鑑|雑誌|\bbooks?\b|novel|comic/i,
+  food: /肉|寿司|ケーキ|酒|ワイン|ビール|チョコ|コーヒー|紅茶|菓子|おせち|餅|もち米|みかん|果物|ラーメン|らーめん|カレー|うなぎ|かに鍋|カニ|料理|ごはん|ご飯|アイス|スイーツ|steak|sushi|cake|wine|beer|whisky|chocolate|coffee/i,
   wear: /服|靴|マフラー|手袋|コート|鞄|バッグ|財布|帽子|scarf|shoes|gloves|coat|\bbag\b|wallet|hat/i,
-  home: /家|引っ越し|車|こたつ|布団|枕|椅子|home|house|\bcar\b|chair|pillow|mattress/i,
+  car: /(^|[^電列汽風])車(?!椅子)|バイク|\bcar\b|motorbike/i,
+  home: /家|引っ越し|こたつ|布団|枕|椅子|home|house|chair|pillow|mattress/i,
 };
 const EFFORT = {
+  sad: /亡くな|亡くし|他界|死別|失恋|離婚|別れ|解雇|倒産|流産|闘病|入院|手術|うつ|鬱|passed away|\bdied\b|\blost my\b|divorce|break-?up|laid off|\bfired\b|miscarr|in hospital|depress/i,
   study: /勉強|資格|試験|受験|語学|英語|読書|学習|論文|study|exam|certificate|language|reading|thesis/i,
   care: /育児|子育て|介護|看病|家事|弁当|送り迎え|childcare|parenting|caring|housework|kids|children/i,
-  body: /運動|筋トレ|ダイエット|禁煙|禁酒|ランニング|ジム|歩|早起き|健康|exercise|gym|running|diet|quit|walk|early/i,
+  body: /運動|筋トレ|ダイエット|禁煙|禁酒|ランニング|ジム|歩い|歩く|早起き|exercise|\bgym\b|running|\bdiet|quit smoking|walked|walking|early riser/i,
   work: /仕事|残業|転職|部署|上司|部下|納期|案件|営業|開発|起業|働|work|overtime|project|deadline|job|team|office/i,
-  kind: /手伝|助け|友人|家族|親|寄付|ボランティア|help|friend|family|donat|volunteer/i,
-  make: /料理|制作|執筆|絵|音楽|楽器|DIY|編み|サイト|cook|writing|draw|music|instrument|knit|build|website/i,
+  kind: /手伝|助け|支え|寄付|ボランティア|\bhelp(ed|ing)?\b|donat|volunteer/i,
+  make: /料理|制作|執筆|絵を描|作曲|演奏|楽器|DIY|編み|を作|作った|cook|writing|draw|instrument|knit|\bbuil[dt]|\bmade\b/i,
 };
 const pickTopic = (map, s) => Object.keys(map).find((k) => map[k].test(s)) || "other";
 
@@ -64,78 +66,86 @@ export const quotable = (s) => { s = String(s || "").replace(/\s+/g, " ").trim()
 
 const JA = {
   hi: "{name} 様", sign: "北極オフィス代表 サンタクロース", ps: "追伸 ",
-  where: { stop: ["{place}の屋根の上で、この返信を書いています。", "{place}に着陸しました。トナカイの休憩中に、返信を書いています。", "{place}は静かな夜です。膝の上に板を置き、返信を書いています。"], air: ["飛行中のそりの上で書いています。字の乱れは、気流によるものです。"], before: ["出発前の北極で、この返信を書いています。"], home: ["北極に帰還し、長靴を脱いだところです。", "そりの片付けが終わり、暖炉の前で返信を書いています。"] },
-  got: { wish: ["お手紙を拝見しました。大人の方からの手紙は少ないため、手紙課でも話題になりました。", "お手紙を受け取りました。封を開ける時間が、この仕事で最も好きです。"], thanks: ["お礼のお手紙を拝見しました。配達後に読む手紙は、ココアよりも体が温まります。", "お礼のお手紙を受け取りました。読み上げたところ、全職員が手を止めて聞いていました。"] },
+  where: { stop: ["{place}の屋根の上で、この手紙を書いています。", "{place}に着陸しました。トナカイの休憩中に、この手紙を書いています。", "{place}は静かな夜です。次の街へ向かう前に、この手紙を書いています。"], air: ["飛行中のそりの上で書いています。手綱は、しばらくトナカイに任せました。"], before: ["出発前の北極で、この手紙を書いています。"], home: ["北極に帰還し、長靴を脱いだところです。", "そりの片付けが終わり、暖炉の前でこの手紙を書いています。"] },
+  got: { wish: ["お手紙を拝見しました。配達の合間に手紙を読む時間が、この仕事で最も好きです。", "お手紙を受け取りました。届いたお手紙は、今年もすべて自分で読んでいます。"], thanks: ["お礼のお手紙を拝見しました。配達後に読む手紙は、ココアよりも体が温まります。", "お礼のお手紙を受け取りました。読み上げたところ、全職員が手を止めて聞いていました。"] },
   good: {
+    sad: "「{good}」とのこと、大変な一年だったと思います。書いて知らせてくださったことに、お礼を申し上げます。",
     study: "「{good}」とのこと、続けるだけでも大変だったと思います。私も毎年、世界の都市名を覚え直しています。忘れたら、また覚えれば済む話です。",
     care: "「{good}」とのこと、休日のない仕事です。誰も言わないかもしれないので、代わりに申し上げます。よくやっています。",
     body: "「{good}」とのこと、立派です。私は煙突の幅に合わせて生活しているため、苦労はよく分かります。",
     work: "「{good}」とのこと、お疲れさまでした。私の勤務は年に一晩ですが、残りの364日で準備をしています。目立たない日のほうが、仕事の大半です。",
     kind: "「{good}」とのこと、当オフィスの業務と同じです。人の荷物を一つ軽くするのは、贈り物を一つ届けることに相当します。",
     make: "「{good}」とのこと、製造部の職員が身を乗り出しました。手を動かす人の話は、いつ聞いても良いものです。",
-    other: "「{good}」とのこと、詳しくうかがいたいところです。続けたこと自体が、今年の成果だと思います。",
-    none: "今年取り組んだことの欄は空欄でした。思い当たらない年もあります。12月まで来たことを、成果に数えて差し支えありません。",
+    other: "「{good}」の部分は、2回読みました。手紙でなければ、知ることのできなかった話です。",
+    long: "今年のことを詳しく書いてくださり、ありがとうございます。最後まで読みました。",
+    none: "今年も、12月までお疲れさまでした。一年を過ごしてきたこと自体が、立派な成果です。",
   },
-  goodT: { other: "「{good}」の部分は、2回読みました。その場に居合わせることができないのが、この仕事の唯一の難点です。", none: "短いお手紙でしたが、内容は十分に伝わりました。" },
+  goodT: { other: "「{good}」の部分は、2回読みました。その場に居合わせることができないのが、この仕事の唯一の難点です。", none: "配達の後にお礼をいただけるのは、うれしいものです。" },
   wish: {
     health: "ご要望は、荷台に積める種類のものではありません。ただ、同じ願いの手紙は毎年最も多く届きます。私も同じことを願っています。",
-    rest: "休息のご要望は、大人の方からの手紙で最も多い項目です。在庫はありませんが、今夜早く寝ることは、本オフィスが正式に推奨します。",
+    rest: "休息のご要望は、大人の方からの手紙で最も多い項目です。在庫はありませんが、早く寝ることは、本オフィスが正式に推奨しています。",
     money: "金銭の取り扱いは所管外です。北極の金庫には、古いボタンしか入っていません。",
     work: "人事と予算は所管外ですが、ご要望は記録しました。来年は、努力に見合う結果が届くことを願っています。",
-    love: "ご縁の配達は、担当部署がなく苦慮しています。今夜どこかで、同じ要望を書いた人の手紙を読んだ気がします。",
+    love: "ご縁の配達は、担当部署がなく苦慮しています。同じ要望を書いた方の手紙を、どこかの街で読んだ気がします。",
     pet: "生き物は、上空の気温を考慮し、輸送を行っていません。迎える場合は、ご家族とよく相談してください。",
     travel: "移動の楽しさはよく分かります。一晩で{N}都市を回る身としては、1か所にゆっくり滞在する旅をお勧めします。",
     gear: "機械類は検査課の担当です。48時間の耐久試験と称して、職員が使い続けるため、なかなか戻ってきません。",
+    car: "車に関するご要望ですね。そりにも屋根と暖房があればと、毎年この時期に思います。",
     game: "娯楽品は、検査課で最も希望者の多い部門です。私はいつも最初の面で終わります。",
     book: "本の選定では、最初の1ページだけ確認するつもりが、朝になっています。",
     food: "食品のご要望は、給食課が熱心に検討していました。検討の過程で一部が減った点は、お詫びします。",
-    wear: "身に着けるものは、寸法の判断が難所です。目測には自信がありますが、責任は負いかねます。",
+    wear: "身に着けるものは、寸法の判断が難しいところです。煙突の幅なら、見ただけで分かるのですが。",
     home: "住まいに関するご要望ですね。屋根から多くの家を見てきましたが、明かりのついている家は、どこも良い家です。",
-    other: "ご要望は確かに拝見しました。筆跡から、本気度も把握しています。",
+    other: "「{wish}」というご要望、確かに読みました。",
+    many: "ご要望は、一つ残らず読みました。",
   },
-  secret: "結果については、発送をもって代えさせていただきます。",
-  msg: ["一言もありがとうございました。この手紙は、束の一番上に保管します。", "結びの一言で、鼻の先まで温まりました。"],
-  msgQ: "「{msg}」というお言葉は、そりの操縦席に掲示します。",
-  end: { eve: "今夜は冷えます。暖かくして、早めにお休みください。", d25: "良いクリスマスをお過ごしください。", d26: "本年の窓口は26日で終了します。良いお年をお迎えください。", other: "寒い日が続きます。お体を大切になさってください。" },
-  p: ["ドナーがこの手紙の端をかじりました。お詫びします。", "コメットが、貴地の上空で流星を2つ観測しました。", "プランサーから、自分にも触れてほしいとの申し出がありました。本日も毛並みは良好です。", "ダッシャーは、私が書き終える前に走り出そうとしています。", "ブリッツェンは隣でいびきをかいています。", "ダンサーの働きにより、本日は一度も屋根で滑っていません。", "ヴィクセンが新しい抜け道を発見しました。地図には載せません。", "キューピッドが、この手紙の匂いを記録しました。次回は優先的に仕分けます。"],
+  vow: "お約束はできない決まりですが、忘れずに覚えておきます。",
+  msg: ["結びの一言も、確かに読みました。お手紙は、北極に持ち帰ります。", "結びの一言で、鼻の先まで温まりました。"],
+  msgQ: "「{msg}」というお言葉は、そりの操縦席に貼っておきます。",
+  end: { eve: "今夜は、どうぞ早めにお休みください。", d25: "良いクリスマスをお過ごしください。", d26: "本年の窓口は26日で終了します。良いお年をお迎えください。", other: "お体を大切になさってください。" },
+  p: ["ドナーは、にんじん1本で、書き終えるまで待ってくれるそうです。", "コメットが、上空で流星を2つ見つけました。1つは、あなたの分だそうです。", "プランサーから、自分にも触れてほしいとの申し出がありました。本日も毛並みは良好です。", "ダッシャーは、書き終える前に走り出そうとしています。", "ブリッツェンは隣でいびきをかいています。", "ダンサーの働きにより、本日は一度も屋根で滑っていません。", "ヴィクセンが新しい抜け道を発見しました。地図には載せません。", "キューピッドが、手紙の仕分けを手伝うと言っています。今のところ、作業は遅れています。"],
   hard: ["お手紙を読みました。書いてくださって、ありがとうございます。", "書かれていたことは、一人で抱え続けなくてよいものです。", "今日のうちに、信頼できる人か、電話の相談窓口に話してください。このページに連絡先を載せています。匿名でも相談できます。", "あなたのことを、大切に思っています。"],
 };
 const EN = {
   hi: "Dear {name},", sign: "Santa Claus, Head of the North Pole Office", ps: "P.S. ",
-  where: { stop: ["I am writing this on a rooftop in {place}.", "We have landed in {place}. The reindeer are resting, so I am using the time to reply.", "It is a quiet night in {place}. I have a board on my knees and I am writing to you."], air: ["I am writing this in flight. Any untidy handwriting is due to turbulence."], before: ["I am writing this at the North Pole, before take-off."], home: ["I am back at the North Pole and have just taken off my boots.", "The sleigh is put away and I am writing by the fire."] },
-  got: { wish: ["I have read your letter. We receive few from adults, so the Letters Team talked about it all evening.", "Your letter has reached me. Opening envelopes is the part of this job I like best."], thanks: ["I have read your thank-you letter. After the deliveries, a letter warms me up better than cocoa.", "Your thank-you letter has reached me. I read it aloud and every member of staff stopped to listen."] },
+  where: { stop: ["I am writing this on a rooftop in {place}.", "We have landed in {place}. The reindeer are resting, so I am using the time to reply.", "It is a quiet night in {place}. I am writing this before we leave for the next city."], air: ["I am writing this in flight. The reindeer have the reins for a while."], before: ["I am writing this at the North Pole, before take-off."], home: ["I am back at the North Pole and have just taken off my boots.", "The sleigh is put away and I am writing by the fire."] },
+  got: { wish: ["I have read your letter. Reading letters between deliveries is the part of this job I like best.", "Your letter has reached me. I still read every one of them myself."], thanks: ["I have read your thank-you letter. After the deliveries, a letter warms me up better than cocoa.", "Your thank-you letter has reached me. I read it aloud and every member of staff stopped to listen."] },
   good: {
+    sad: "You mentioned “{good}”. That must have made it a hard year. Thank you for telling me.",
     study: "You mentioned “{good}”. Keeping that up cannot have been easy. I relearn the names of the world’s cities every year. If you forget something, you simply learn it again.",
     care: "You mentioned “{good}”. That is a job without days off. In case nobody else has said so, you are doing well.",
     body: "You mentioned “{good}”. Impressive. I have to plan my own year around the width of chimneys, so I know what it takes.",
     work: "You mentioned “{good}”. That was hard work. I am on duty one night a year and spend the other 364 days preparing. Most of any job is the part nobody sees.",
     kind: "You mentioned “{good}”. That is exactly what this office does. Taking a weight off someone counts as one delivery.",
     make: "You mentioned “{good}”. The Production staff leaned in when I read that out. I always enjoy hearing from people who make things.",
-    other: "You mentioned “{good}”. I would like to hear more about it. Keeping going was an achievement in itself.",
-    none: "You left the part about this year’s work empty. Some years are like that. Reaching December counts.",
+    other: "I read this part twice: “{good}”. I would never have known if you had not written.",
+    long: "Thank you for telling me about your year in such detail. I read it to the end.",
+    none: "You have made it to December. Getting through a whole year is an achievement in itself.",
   },
-  goodT: { other: "I read this part twice: “{good}”. Not being there to see it is the one drawback of my job.", none: "It was a short letter, but it said enough." },
+  goodT: { other: "I read this part twice: “{good}”. Not being there to see it is the one drawback of my job.", none: "It is good to be thanked once the deliveries are done." },
   wish: {
     health: "What you asked for does not fit on a sleigh. It is also what people ask for most, every year. I wish for the same.",
-    rest: "Rest is the most common request in letters from adults. We hold no stock, but this office officially recommends going to bed early tonight.",
+    rest: "Rest is the most common request in letters from adults. We hold no stock, but this office officially recommends going to bed early.",
     money: "Money is outside our remit. The safe at the North Pole contains only old buttons.",
     work: "Careers and budgets are outside our remit, but your request is on file. I hope next year’s results match your effort.",
-    love: "We have no department for matters of the heart, which is awkward. I do believe I read a very similar letter from someone else tonight.",
+    love: "We have no department for matters of the heart, which is awkward. I do believe I read a very similar letter from someone else, in another city.",
     pet: "We do not carry animals because of the temperature at altitude. If you are thinking of taking one in, talk it over at home first.",
     travel: "I understand the appeal. Having to visit {N} cities in one night, I recommend staying in one place for a while.",
     gear: "Equipment goes through the Testing Team. They call it a 48-hour durability test. We rarely get the items back on time.",
+    car: "A vehicle, then. Every year at this time I wish the sleigh had a roof and a heater.",
     game: "Games are the most sought-after assignment on the Testing Team. I never get past the first level.",
     book: "When I select books I mean to check only the first page. Then it is morning.",
     food: "Catering studied your request with great interest. I apologise for the portion that went missing during the review.",
-    wear: "Sizes are the difficult part. I trust my eye, but I accept no liability.",
+    wear: "Sizes are the difficult part. With chimneys I can tell at a glance.",
     home: "I have seen a great many homes from above. The ones with a light on are all good ones.",
-    other: "Your request has been read in full. I could tell from the wording how serious you are.",
+    other: "I have read your request for “{wish}”.",
+    many: "I have read your requests, every one of them.",
   },
-  secret: "The outcome will be announced by delivery only.",
-  msg: ["Thank you for your closing words. This letter is going to the top of the pile.", "Your last line warmed me to the tip of my nose."],
+  vow: "I am not allowed to make promises, but I will remember.",
+  msg: ["I read your closing words too. Your letter is coming back to the North Pole with me.", "Your last line warmed me to the tip of my nose."],
   msgQ: "I am putting the words “{msg}” up in the sleigh, next to the reins.",
-  end: { eve: "It is cold tonight. Keep warm and get some sleep.", d25: "I wish you a very good Christmas.", d26: "The office closes for the year on the 26th. I wish you a good New Year.", other: "The days are cold. Take care of yourself." },
-  p: ["Donner has chewed the corner of this letter. I apologise.", "Comet observed two meteors above your area.", "Prancer has asked to be mentioned. The coat is in excellent condition today.", "Dasher is trying to leave before I finish writing.", "Blitzen is snoring next to me.", "Thanks to Dancer, we have not slipped on a single roof today.", "Vixen has found a new short cut. It will not appear on the map.", "Cupid has recorded the scent of your letter. Your next one will be sorted first."],
+  end: { eve: "Please get an early night.", d25: "I wish you a very good Christmas.", d26: "The office closes for the year on the 26th. I wish you a good New Year.", other: "Take care of yourself." },
+  p: ["Donner has agreed to wait until I finish writing. The price was one carrot.", "Comet spotted two shooting stars on the way. One of them is yours, apparently.", "Prancer has asked to be mentioned. The coat is in excellent condition today.", "Dasher is trying to leave before I finish writing.", "Blitzen is snoring next to me.", "Thanks to Dancer, we have not slipped on a single roof today.", "Vixen has found a new short cut. It will not appear on the map.", "Cupid has offered to help sort the letters. So far, this has slowed things down."],
   hard: ["I have read your letter. Thank you for writing it.", "What you described is not something you have to carry alone.", "Please talk to someone you trust, or to a crisis line, today. The contact details are on this page, and you can stay anonymous.", "You matter to me."],
 };
 const put = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
@@ -144,15 +154,16 @@ const put = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
 export function compose(v, p, no, lang, off = 9) {
   const B = lang === "ja" ? JA : EN, seed = hash(no + v.name), at = (list, k) => list[(seed >>> k) % list.length];
   if (isHard(v)) return { hi: put(B.hi, { name: v.name }), paras: B.hard, sign: B.sign, ps: "", hard: true };
-  const city = byId(p.place), place = city ? city[lang] : "", good = quotable(v.good), msg = quotable(v.msg), wish = v.kind === "wish";
+  const city = byId(p.place), place = city ? city[lang] : "", good = quotable(v.good), msg = quotable(v.msg), wish = v.kind === "wish", mood = pickTopic(EFFORT, good), sad = pickTopic({ sad: EFFORT.sad }, v.good || "") === "sad";
   const w = city ? at(B.where.stop, 3) : p.place === "air" ? B.where.air[0] : p.phase === "waiting" ? B.where.before[0] : at(B.where.home, 3);
   const paras = [at(B.got[wish ? "wish" : "thanks"], 5) + (lang === "ja" ? "" : " ") + put(w, { place })];
-  if (wish) paras.push(good ? put(B.good[pickTopic(EFFORT, good)], { good }) : v.good ? B.msg[0] : B.good.none);
-  else paras.push(good ? put(B.goodT.other, { good }) : B.goodT.none);
+  if (wish) paras.push(good ? put(B.good[mood], { good }) : v.good ? B.good.long : B.good.none);
+  else paras.push(good ? put(sad ? B.good.sad : B.goodT.other, { good }) : v.good ? B.good.long : B.goodT.none);
   const ws = (v.wishes || []).filter(Boolean);
-  if (wish && ws.length) { const t = ws.map((x) => pickTopic(TOPIC, x)); const k = t.find((x) => x === "health") || t.find((x) => x !== "other") || "other"; paras.push(put(B.wish[k], { N: trip(new Date(p.at).getFullYear()).stops.length }) + (lang === "ja" ? "" : " ") + (["health", "rest", "money", "work", "love", "pet", "travel"].includes(k) ? "" : B.secret)); }
-  if (v.msg) paras.push(msg && msg.length <= 24 ? put(B.msgQ, { msg }) : at(B.msg, 9));
+  if (wish && ws.length) { const t = ws.map((x) => pickTopic(TOPIC, x)); const k = t.find((x) => x === "health") || t.find((x) => x !== "other") || "other"; const q = quotable(ws[0]), w0 = k !== "other" ? B.wish[k] : ws.length === 1 && q && q.length <= 24 ? B.wish.other : B.wish.many;
+    paras.push(put(w0, { wish: q, N: trip(new Date(p.at).getFullYear()).stops.length }) + (lang === "ja" ? "" : " ") + (["health", "rest", "money", "work", "love", "pet", "travel"].includes(k) ? "" : B.vow)); }
+  if (v.msg) paras.push(msg && msg.length <= 24 ? put(B.msgQ, { msg }) : sad ? B.msg[0] : at(B.msg, 9));
   const d = new Date(p.ready + off * 3600e3), day = d.getUTCMonth() === 11 ? d.getUTCDate() : 0;
   paras.push(day === 24 ? B.end.eve : day === 25 ? (wish && d.getUTCHours() < 5 ? B.end.eve : B.end.d25) : day === 26 || day === 27 ? B.end.d26 : B.end.other);
-  return { hi: put(B.hi, { name: v.name }), paras: paras.map((s) => s.trim()), sign: B.sign, ps: B.ps + at(B.p, 13), hard: false };
+  return { hi: put(B.hi, { name: v.name }), paras: paras.map((s) => s.trim()), sign: B.sign, ps: sad ? "" : B.ps + at(B.p, 13), hard: false };
 }

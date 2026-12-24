@@ -2,7 +2,7 @@
 export default {
   // 公開後のURL(独自ドメインなど)。空ならCloudflare Pagesのアドレスを自動で使う。
   // Final address, e.g. "https://santa.example.com". Leave "" to use the *.pages.dev address automatically.
-  url: "",
+  url: "https://northpole-office.pages.dev",
   // サイトポリシーに載せる運営者名と連絡先。空なら表示しない。
   // Operator name and contact shown on the policy page. Hidden while empty.
   operator: { ja: "", en: "" },

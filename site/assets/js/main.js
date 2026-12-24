@@ -83,7 +83,7 @@ const count = () => {
   $("prep").classList.toggle("all", n === 5); $("prep-x").hidden = !n;
 };
 boxes.forEach((b) => { b.checked = store.get(tkey(b.dataset.task)) === "1"; b.addEventListener("change", () => { store.set(tkey(b.dataset.task), b.checked ? "1" : null); count(); }); });
-if (prep.length) { count(); $("prep-x").onclick = () => { prep.forEach((b) => { b.checked = false; store.set(tkey(b.dataset.task), null); }); count(); prep[0].focus(); }; }
+if (prep.length) { count(); $("prep-x").onclick = (e) => { prep.forEach((b) => { b.checked = false; store.set(tkey(b.dataset.task), null); }); count(); if (!e.detail) prep[0].focus(); }; }
 
 /* ---------- お知らせは日付が来たら表示 / news appears on its date ---------- */
 function news() {

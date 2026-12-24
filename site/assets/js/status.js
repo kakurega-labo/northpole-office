@@ -19,7 +19,7 @@ function stepText(e, i) {
 function card(e, t) {
   const n = stage(e, t), at = [e.plan.at, e.plan.sort, e.plan.load, e.plan.read, e.plan.ready], done = n === 5;
   return `<article class="lt-card${done ? " done" : ""}" id="no-${e.no}"><header><h2>${fill(S.h2, { no: e.no })}</h2><p>${esc(e.name)}</p></header>
-${done ? `<div class="arrived"><p><b>${S.readyH}</b></p><button type="button" class="btn" data-open="${e.no}">${e.seen ? S.reopen : S.open}</button></div>` : `<p class="eta"><span>${S.wait}</span><b class="num" data-left="${e.plan.ready}"></b><span>${fill(S.eta, { time: hm(e.plan.ready, e.off) })}</span></p>`}
+${done ? `<div class="arrived"><div><p><b>${S.readyH}</b></p><p>${S.readyP}${e.mail && T.mail ? S.readyM : ""}</p></div><button type="button" class="btn" data-open="${e.no}">${e.seen ? S.reopen : S.open}</button></div>` : `<p class="eta"><span>${S.wait}</span><b class="num" data-left="${e.plan.ready}"></b><span>${fill(S.eta, { time: hm(e.plan.ready, e.off) })}</span></p>`}
 <ol class="stages">${S.steps.map(([h], i) => { const on = i + 1 === n && !done, ok = i + 1 < n || done; return `<li class="${ok ? "ok" : on ? "on" : ""}"${on ? ' aria-current="step"' : ""}><b>${h}</b>${ok || on ? `<time>${hm(at[i], e.off)}</time><p>${stepText(e, i)}</p>` : i === 4 ? `<time>${fill(S.eta, { time: hm(at[i], e.off) })}</time>` : ""}</li>`; }).join("")}</ol>
 ${e.mail && T.mail && desk(t).state === "open" ? `<div class="mailagain"><p class="fine">${S.mail}</p><a class="btn ghost" href="${preview ? "#" : esc(mailto(letterMail(e)))}" data-send>${S.mailGo}</a></div>` : ""}${e.hard ? `<div class="care-slot"></div>` : ""}<div class="acts"><button type="button" class="link" data-mine="${e.no}">${S.mine}</button><button type="button" class="link" data-del="${e.no}">${S.del}</button></div></article>`;
 }
@@ -38,7 +38,7 @@ function open(no) {
   const e = all().find((x) => x.no === no); if (!e) return; cur = e;
   const r = e.reply || compose(e, e.plan, e.no, e.lang, e.off); $("reply-by").innerHTML = r.hard ? "" : S.tmpl;
   const b = [{ t: "title", s: r.hi }, ...r.paras.map((s, i) => ({ t: "body", s, gap: i ? 0.4 : 0 })), { t: "sign", s: r.sign, gap: 0.5 }, ...(r.ps ? [{ t: "ps", s: r.ps, gap: 0.35 }] : [])];
-  show($("reply"), "coat", b, stampFor(e), plain(S.readyH)); $("mail-h").innerHTML = S.readyH; $("mail").dataset.kind = "reply"; $("hintR").textContent = "";
+  show($("reply"), "coat", b, stampFor(e), plain(S.letterH)); $("mail-h").innerHTML = S.letterH; $("mail").dataset.kind = "reply"; $("hintR").textContent = "";
   $("mail").showModal(); $("mail").scrollTop = 0; $("mail-h").focus({ preventScroll: true });
   if (!e.seen) { update(no, { seen: true }); office(); paint(); }
 }
@@ -48,9 +48,9 @@ function mine(no) {
   const d = clockAt(e.plan.at, e.off); show($("reply"), e.paper, b, { label: c.mark, date: `${new Date(e.plan.at).getFullYear()}.${d.m}.${d.d}` }, plain(S.mine));
   $("mail-h").textContent = K.prev; $("reply-by").textContent = ""; $("mail").dataset.kind = "mine"; $("hintR").textContent = ""; $("mail").showModal(); $("mail-h").focus({ preventScroll: true });
 }
-box.addEventListener("click", (ev) => { if (preview && ev.target.closest("[data-send]")) return ev.preventDefault(); const b = ev.target.closest("button"); if (!b) return; if (b.dataset.open) open(b.dataset.open); if (b.dataset.mine) mine(b.dataset.mine); if (b.dataset.del) { cur = b.dataset.del; $("del").showModal(); } });
+box.addEventListener("click", (ev) => { if (preview && ev.target.closest("[data-send]")) return ev.preventDefault(); const b = ev.target.closest("button"); if (!b) return; if (b.dataset.open) open(b.dataset.open); if (b.dataset.mine) mine(b.dataset.mine); if (b.dataset.del) { cur = b.dataset.del; $("del").showModal(); $("del").focus(); } });
 $("del-y").onclick = () => { remove(cur); $("del").close(); filter = ""; paint(true); office(); }; $("del-n").onclick = () => $("del").close();
-const file = () => ($("mail").dataset.kind === "reply" ? (ja ? "サンタクロースからの返信" : "reply-from-santa") : ja ? "サンタクロースへの手紙" : "letter-to-santa") + `-${cur.no}.png`;
+const file = () => ($("mail").dataset.kind === "reply" ? (ja ? "サンタクロースからの手紙" : "letter-from-santa") : ja ? "サンタクロースへの手紙" : "letter-to-santa") + `-${cur.no}.png`;
 $("saveR").onclick = () => save($("reply"), file(), $("hintR"), K.previewNote); $("printR").onclick = () => print($("reply"), $("hintR"), K.previewNote); $("mail-x").onclick = () => $("mail").close();
 $("find").addEventListener("submit", (e) => { e.preventDefault(); const v = $("find-no").value.normalize("NFKC").toUpperCase().replace(/[^A-Z\d]/g, "").replace(/^(\d{2})(\d{4})([A-Z\d]{4})$/, "$1-$2-$3"); const hit = all().some((x) => x.no === v); filter = hit ? v : ""; $("find-m").innerHTML = hit || !v ? "" : S.findNo; paint(true); if (hit) box.scrollIntoView(); });
 paint(); setInterval(paint, 1000);
