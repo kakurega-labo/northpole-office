@@ -72,7 +72,7 @@ export function layout(ctx, page, body, over) {
   const full = page === "home" ? title : `${title} | ${t.siteA} ${t.siteB}`;
   const cur = (k) => (k === page ? ' aria-current="page"' : "");
   const li = (k) => `<li><a href="${href(k)}"${cur(k)}><span>${t.nav[k]}</span></a></li>`;
-  const navLi = (k) => `<li><a href="${href(k)}"${k === page ? ' aria-current="page"' : k === top ? ' aria-current="true"' : ""}><span>${t.nav[k]}</span></a></li>`;
+  const navLi = (k) => `<li${k === page || k === top ? ' class="on"' : ""}><a href="${href(k)}"${k === page ? ' aria-current="page"' : k === top ? ' aria-current="true"' : ""}><span>${t.nav[k]}</span></a></li>`;
   const tabOn = is404 ? "" : TAB[page] || "menu";
   const tab = (k, ic) => `<a href="${href(k)}" data-tab="${k}"${k === page ? ' aria-current="page"' : k === tabOn ? ' aria-current="true"' : ""}>${art.ui(ic)}<span>${t.tabs[k]}</span></a>`;
   const size = `<div class="seg2" role="group" aria-label="${t.ui.size}"><span aria-hidden="true">${t.ui.size}</span><button type="button" data-size="n" aria-pressed="true">${t.ui.sizeN}</button><button type="button" data-size="l" aria-pressed="false">${t.ui.sizeL}</button></div>`;

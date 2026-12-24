@@ -84,7 +84,7 @@ export const pages = {
 <section class="band"><div class="wrap"><h2>${T.whyH}</h2><dl class="why">${T.why.map(([a, b], i) => `<div><dt><i class="key k${i}" aria-hidden="true"></i>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div></section>
 <section class="band night"><div class="wrap"><div class="listhead"><div><h2>${T.listH}</h2><p id="list-p"></p></div><div class="search"><label for="q">${T.search}</label><input type="search" id="q" placeholder="${T.searchPh}" autocomplete="off"></div></div>
 <p class="found" id="found" role="status"></p>
-<table class="board full"><thead><tr>${T.th.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody id="list">${trip(YEAR).stops.map((s) => `<tr data-id="${s.id}" data-k="${esc([s.ja, s.en, s.areaJa, s.areaEn].join(" ").toLowerCase())}"><th scope="row">${s[L]}</th><td>${L === "ja" ? s.areaJa : s.areaEn}</td><td class="num">${clockAt(s.at, L === "ja" ? 9 : 0).hm}</td><td class="st"></td></tr>`).join("")}</tbody></table></div></section>`;
+</div><div class="bleed"><table class="board full"><thead><tr>${T.th.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody id="list">${trip(YEAR).stops.map((s) => `<tr data-id="${s.id}" data-k="${esc([s.ja, s.en, s.areaJa, s.areaEn].join(" ").toLowerCase())}"><th scope="row">${s[L]}</th><td>${L === "ja" ? s.areaJa : s.areaEn}</td><td class="num">${clockAt(s.at, L === "ja" ? 9 : 0).hm}</td><td class="st"></td></tr>`).join("")}</tbody></table></div></section>`;
   },
 
   services(ctx) {
