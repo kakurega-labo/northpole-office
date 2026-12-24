@@ -58,7 +58,7 @@ export default {
     why: [["The North Pole is in the centre", "The sleigh leaves from here and returns here."], ["The gold hand is midnight", "It turns clockwise once every 24 hours. When it points straight up, it is midnight in your city."], ["The dark area is night", "The sun does not rise at the North Pole in December, so the centre is always dark."], ["Gold dots have been visited", "White dots are still to come."]],
   },
   letter: {
-    privacy: "What you enter is processed on this device. {{n:It is not sent anywhere.}}{{m:It is sent elsewhere only if you send the letter by email.}}",
+    privacy: "What you enter is processed on this device. {{n:It is not sent anywhere.}}{{m:It is not sent anywhere unless you send the letter by email.}}",
     tabs: { wish: "Request", thanks: "Thank-you" }, tabLabel: "Kind of letter",
     paper: "Paper", papers: { coat: "Red", night: "Night sky", forest: "Forest" },
     f: {

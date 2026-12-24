@@ -190,3 +190,12 @@ if (page === "search") import("./search.js");
 /* ?now= の時刻をページ間で引き継ぐ / carry the preview time between pages */
 if (nowParam) document.querySelectorAll("a[href]").forEach((a) => { const h = a.getAttribute("href"); if (!/^(#|https?:)/.test(h)) { const [p, f] = h.split("#"); a.setAttribute("href", `${p}?now=${encodeURIComponent(nowParam)}${f ? "#" + f : ""}`); } });
 if (nowParam) document.querySelectorAll("form[action]").forEach((f) => { const i = document.createElement("input"); i.type = "hidden"; i.name = "now"; i.value = nowParam; f.append(i); });
+
+// メニューの下が白い本文のときは、白い波を消してまっすぐにする(波の形に文字が欠けて見えるのを防ぐ)
+// Over white content the white scallops would only nibble at the text, so the menu gets a straight edge there.
+{
+  const head = document.querySelector(".head"), bands = [...document.querySelectorAll(".coat,.band.night,.forest,.lamp,.foot,.topbar.reply")];
+  const edge = () => { const y = head.getBoundingClientRect().bottom + 9; head.classList.toggle("flat", !bands.some((b) => { const r = b.getBoundingClientRect(); return r.top <= y && r.bottom >= y; })); };
+  let wait = 0; const later = () => { if (!wait) wait = requestAnimationFrame(() => { wait = 0; edge(); }); };
+  addEventListener("scroll", later, { passive: true }); addEventListener("resize", later); edge();
+}
