@@ -58,8 +58,8 @@ const fill = (o) => deep(o, (s) => s.replaceAll("{N}", CITIES.length));
 
 // 日本語の約物は全角にそろえる(時刻の「0:14」のように数字にはさまれた「:」はそのまま)
 const zen = (s) => (JA.test(s) ? s.replace(/\(/g, "（").replace(/\)/g, "）").replace(/\?/g, "？").replace(/(?<!\d):|:(?!\d)/g, "：") : s);
-// {{m:…}} はmuseMail を設定したとき、{{n:…}} は設定していないときだけ残す / text that depends on email being on
-const mail = preview || !!cfg.museMail, only = (x) => x.replace(/\{\{([mn]):([^}]*)\}\}/g, (_, k, v) => ((k === "m") === mail ? v : "")).trim();
+// {{u:…}} は @muse.ai のとき、{{g:…}} はそれ以外(Gmailなど)のとき、{{m:…}} はmuseMail を設定したとき、{{n:…}} は設定していないときだけ残す / text that depends on email being on
+const mail = preview || !!cfg.museMail, own = /@muse\.ai$/.test(cfg.museMail || ""), keep = { m: mail, n: !mail, u: mail && own, g: mail && !own }, only = (x) => x.replace(/\{\{([mnug]):([^}]*)\}\}/g, (_, k, v) => (keep[k] ? v : "")).trim();
 const T = { ja: deep(deep(fill(ja), only), zen), en: deep(fill(en), only) };
 const write = (p, s) => { const f = join(out, p); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, s); };
 

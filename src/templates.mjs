@@ -102,6 +102,7 @@ ${["e404", "status", "search"].includes(page) ? '<meta name="robots" content="no
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
+<meta name="format-detection" content="telephone=no">
 <link rel="icon" href="${root}assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${root}assets/img/icon-180.png">
 ${preview ? "" : `<link rel="manifest" href="${root}assets/site-${t.lang}.webmanifest">\n`}<link rel="preload" href="${root}assets/fonts/${t.lang === "ja" ? "bizud-400" : "publicsans"}.woff2" as="font" type="font/woff2" crossorigin>

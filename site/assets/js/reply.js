@@ -7,7 +7,7 @@ export const hash = (s) => { let h = 2166136261; for (const c of String(s)) { h 
 /** 例: 24-2107-0483(日-時刻-番号) */
 export function receiptNo(t, off, rnd = Math.random()) {
   const d = new Date(t + off * 3600e3), p = (n, k = 2) => String(n).padStart(k, "0");
-  return `${p(d.getUTCDate())}-${p(d.getUTCHours())}${p(d.getUTCMinutes())}-${p(Math.floor(rnd * 10000), 4)}`;
+  return `${p(d.getUTCDate())}-${p(d.getUTCHours())}${p(d.getUTCMinutes())}-${[0, 1, 2, 3].map((i) => "BCDFGHJKLMNPQRSTVWXZ"[Math.floor(rnd * 20 ** (i + 1)) % 20]).join("")}`; // 数字だけだと、スマホが電話番号と間違えてリンクにする
 }
 /** 受付からお返事までの予定。飛行中は、立ち寄り先に着いたところで返事を書く */
 export function plan(t, no) {

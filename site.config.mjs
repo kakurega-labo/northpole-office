@@ -7,7 +7,7 @@ export default {
   // Operator name and contact shown on the policy page. Hidden while empty.
   operator: { ja: "", en: "" },
   contact: "",
-  // Muse専用のメールアドレス(例: "santa-office@muse.ai")。入れると、返信の受け取り方法が「メールで受け取る」になる。空なら、返信はサイトだけに届く。
-  // Your Muse's own address. Fill it in to offer replies by email; leave "" to keep replies on the site only.
+  // 手紙を受け取るメールアドレス(Museの @muse.ai か、Museにつないだ専用のGmail)。空にすると、手紙の返信はサイトだけに届き、メールの案内はどこにも出ない。
+  // Address that receives the letters. Leave "" to switch email off and keep replies on the site only.
   museMail: "northpole-santaspost@muse.ai",
 };

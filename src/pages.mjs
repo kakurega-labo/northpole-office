@@ -140,7 +140,7 @@ export const pages = {
     return `${pageHead(ctx, "status", S.h, S.lead)}${twoCol(ctx, "status", `
 <section id="none" hidden><p class="lead">${S.none}</p><p><a class="btn" href="${href("letter")}">${S.noneGo}</a></p></section>
 <div id="letters" aria-live="polite"></div>
-<section class="findbox"><h2>${S.findL}</h2><form id="find" class="inline"><label class="sr" for="find-no">${t.slip.no}</label><input type="text" id="find-no" placeholder="${S.findPh}" autocomplete="off" inputmode="numeric" maxlength="16"><button class="btn" type="submit">${S.findGo}</button></form><p class="hint" id="find-m" role="status"></p></section>
+<section class="findbox"><h2>${S.findL}</h2><form id="find" class="inline"><label class="sr" for="find-no">${t.slip.no}</label><input type="text" id="find-no" placeholder="${S.findPh}" autocomplete="off" maxlength="16" autocapitalize="characters" spellcheck="false"><button class="btn" type="submit">${S.findGo}</button></form><p class="hint" id="find-m" role="status"></p></section>
 <p class="fine">${S.keep}</p>`)}${mailBox(t)}
 <dialog class="ask" id="del" aria-labelledby="del-h"><h2 id="del-h">${S.del}</h2><p>${S.delQ}</p><div class="acts"><button type="button" class="btn" id="del-y">${S.delYes}</button><button type="button" class="btn ghost" id="del-n">${S.delNo}</button></div></dialog><template id="care-t">${care(t, "care-x").replace(" hidden", "")}</template>`;
   },

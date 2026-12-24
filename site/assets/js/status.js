@@ -52,5 +52,5 @@ box.addEventListener("click", (ev) => { if (preview && ev.target.closest("[data-
 $("del-y").onclick = () => { remove(cur); $("del").close(); filter = ""; paint(true); office(); }; $("del-n").onclick = () => $("del").close();
 const file = () => ($("mail").dataset.kind === "reply" ? (ja ? "サンタクロースからの返信" : "reply-from-santa") : ja ? "サンタクロースへの手紙" : "letter-to-santa") + `-${cur.no}.png`;
 $("saveR").onclick = () => save($("reply"), file(), $("hintR"), K.previewNote); $("printR").onclick = () => print($("reply"), $("hintR"), K.previewNote); $("mail-x").onclick = () => $("mail").close();
-$("find").addEventListener("submit", (e) => { e.preventDefault(); const v = $("find-no").value.normalize("NFKC").replace(/[^\d]/g, "").replace(/^(\d{2})(\d{4})(\d{4})$/, "$1-$2-$3"); const hit = all().some((x) => x.no === v); filter = hit ? v : ""; $("find-m").innerHTML = hit || !v ? "" : S.findNo; paint(true); if (hit) box.scrollIntoView(); });
+$("find").addEventListener("submit", (e) => { e.preventDefault(); const v = $("find-no").value.normalize("NFKC").toUpperCase().replace(/[^A-Z\d]/g, "").replace(/^(\d{2})(\d{4})([A-Z\d]{4})$/, "$1-$2-$3"); const hit = all().some((x) => x.no === v); filter = hit ? v : ""; $("find-m").innerHTML = hit || !v ? "" : S.findNo; paint(true); if (hit) box.scrollIntoView(); });
 paint(); setInterval(paint, 1000);
