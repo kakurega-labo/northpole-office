@@ -42,7 +42,7 @@ export default {
     returning: ["{city}への配達は完了しました。", "全都市の訪問を終え、北極へ帰還中です。"],
     done: ["本年の配達は完了しました。", "{n}都市を訪問し、北極に帰還しました。"],
     tonight: "今夜", dayN: "25日",
-    now: "現在地", next: "次の訪問都市", first: "最初の訪問都市", lastStop: "訪問した都市", pole: "北極", onway: "北極へ帰還中",
+    now: "現在地", from: "出発地", next: "次の訪問都市", first: "最初の訪問都市", lastStop: "訪問した都市", pole: "北極", back: "帰還先",
     toCity: "{city}到着まで", toTakeoff: "出発まで", left: "残りの都市", toHome: "帰還まで", toNext: "次の出発まで",
     days: "日", cities: "都市",
     st: { visited: "完了", now: "訪問中", next: "移動中", later: "予定" }, time: "{h}時{m}分",

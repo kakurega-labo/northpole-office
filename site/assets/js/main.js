@@ -127,10 +127,9 @@ if ($("fq")) {
 export let city = homeCity();
 const digits = (s) => [...s].map((c) => (/\d/.test(c) ? `<i>${c}</i>` : `<i class="c">${c}</i>`)).join("");
 const pad = (n) => String(n).padStart(2, "0");
-export function stateOf(st, s, i, t) {
-  if (i < st.visited - 1 || (i === st.visited - 1 && (st.phase !== "flying" || t - s.at > 3 * MIN))) return "visited";
-  if (i === st.visited - 1) return "now";
-  return i === st.visited && st.phase === "flying" ? "next" : "later";
+export function stateOf(st, i) {
+  if (i < st.visited) return st.stay && i === st.visited - 1 ? "now" : "visited";
+  return i === st.visited && st.phase === "flying" && !st.stay ? "next" : "later";
 }
 function hero(t) {
   const S = T.status, st = status(t), at = arrival(st.tr, city), local = clockAt(t, city.off);
@@ -146,7 +145,7 @@ function hero(t) {
     if (dk.state === "closed") { k = "closed"; lm = S.toNext; num = String(Math.ceil((Date.UTC(st.tr.year + 1, 11, 24, 9) - t) / DAY)); suffix = S.days; }
     else { k = new Date(t).getDate() === 26 ? "last" : "done"; const d = span(dk.close - t); lm = S.toClose; num = `${d.H}:${pad(d.m)}:${pad(d.s)}`; }
   } else {
-    a = st.prev ? nm(st.prev) : S.pole; b = st.next ? nm(st.next) : S.pole; if (st.phase === "returning") a = S.onway;
+    a = st.prev ? nm(st.prev) : S.pole; b = st.next ? nm(st.next) : S.pole; if (!st.stay) la = S.from; if (st.phase === "returning") lb = S.back;
     if (t < at) { k = at - t < 45 * MIN ? "soon" : "before"; const d = span(at - t); lm = fill(S.toCity, v); num = `${d.H}:${pad(d.m)}:${pad(d.s)}`; }
     else if (st.phase === "returning") { k = "returning"; const d = span(st.tr.home - t); lm = S.toHome; num = `${d.H}:${pad(d.m)}:${pad(d.s)}`; }
     else { k = "after"; lm = S.left; num = String(v.n - st.visited); suffix = S.cities; }
@@ -163,10 +162,10 @@ function hero(t) {
 let boardKey = "";
 function board(st, t) {
   const S = st.tr.stops, n = S.length, from = Math.max(0, Math.min(n - 6, st.visited - 1));
-  const key = [city.id, st.visited, st.phase, Math.floor(t / MIN)].join(); if (key === boardKey) return; boardKey = key;
+  const key = [city.id, st.visited, st.phase, st.stay].join(); if (key === boardKey) return; boardKey = key;
   set("board-h", T.board.h[st.phase === "waiting" ? "waiting" : from >= n - 6 ? "done" : "flying"]);
   set("board-eta", fill(T.board.eta, { city: nm(city) }));
-  set("board", S.slice(from, from + 6).map((s, j) => { const k = stateOf(st, s, from + j, t); return `<tr class="${k}"><th scope="row">${nm(s)}<small>${area(s)}</small></th><td class="num">${clockAt(s.at, city.off).hm}</td><td class="st">${T.status.st[k]}</td></tr>`; }).join(""));
+  set("board", S.slice(from, from + 6).map((s, j) => { const k = stateOf(st, from + j); return `<tr class="${k}"><th scope="row">${nm(s)}<small>${area(s)}</small></th><td class="num">${clockAt(s.at, city.off).hm}</td><td class="st">${T.status.st[k]}</td></tr>`; }).join(""));
 }
 
 const sel = $("city"), subs = [];

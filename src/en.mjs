@@ -42,7 +42,7 @@ export default {
     returning: ["Delivery to {city} is complete.", "Every city has been visited. Santa is returning to the North Pole."],
     done: ["This year’s deliveries are complete.", "Santa visited {n} cities and is back at the North Pole."],
     tonight: "tonight", dayN: "on the 25th",
-    now: "Now", next: "Next", first: "First stop", lastStop: "Cities visited", pole: "North Pole", onway: "Returning",
+    now: "Now", from: "From", next: "Next", first: "First stop", lastStop: "Cities visited", pole: "North Pole", back: "Returning to",
     toCity: "Until {city}", toTakeoff: "Until take-off", left: "Cities to go", toHome: "Until landing", toNext: "Until next take-off",
     days: "days", cities: "",
     st: { visited: "Complete", now: "Visiting", next: "En route", later: "Scheduled" }, time: "",

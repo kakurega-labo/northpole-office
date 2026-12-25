@@ -1,5 +1,5 @@
 // 手紙の手続き: 入力 → 確認 → 受付完了 / the letter procedure: write, check, received
-import { now, status, arrival, clockAt, desk, MIN } from "./santa.js";
+import { now, clockAt, desk, MIN } from "./santa.js";
 import { T, L, $, city, fill, hm, plain, set, esc } from "./main.js";
 import { draw, drawSlip, ready, save } from "./paper.js";
 import { receiptNo, plan, isHard } from "./reply.js";
@@ -20,10 +20,8 @@ gate(); setInterval(() => { if (!$("s1").hidden) gate(); }, 10e3);
 
 /* ---------- 1. 記入 / write ---------- */
 const ids = ["name", "good", "w1", "w2", "w3", "msg"];
-const st = status(now()), got = st.phase === "done" || (st.phase !== "waiting" && now() >= arrival(st.tr, city));
 const saved = JSON.parse(ss.get("santa.letter") || "null");
-if (saved) { ids.forEach((i) => ($(i).value = saved[i] || "")); ($("k-" + saved.kind) || $("k-wish")).checked = true; ($("s-" + saved.paper) || $("s-coat")).checked = true; }
-else if (got) $("k-thanks").checked = true;
+if (saved) { ids.forEach((i) => ($(i).value = saved[i] || "")); if (ids.some((i) => saved[i])) ($("k-" + saved.kind) || $("k-wish")).checked = true; ($("s-" + saved.paper) || $("s-coat")).checked = true; }
 if (location.hash === "#thanks") $("k-thanks").checked = true;
 
 const read = () => ({ kind: pick("kind"), paper: pick("paper"), ...Object.fromEntries(ids.map((i) => [i, $(i).value.trim()])) });

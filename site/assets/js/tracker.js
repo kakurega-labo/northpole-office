@@ -13,7 +13,8 @@ function paint() {
   drawGlobe(st, city, t);
   const c = clockAt(t, off), at = arrival(tr, city), v = { city: nm(city) };
   set("f-eta", fill(K.etaV, { time: hm(at, off) }));
-  set("f-at", st.phase === "waiting" || st.phase === "done" ? S.pole : st.phase === "returning" ? S.onway : st.prev ? nm(st.prev) : S.pole);
+  set("f-at", st.phase === "waiting" || st.phase === "done" ? S.pole : st.prev ? nm(st.prev) : S.pole);
+  set("f-la", (st.phase === "flying" || st.phase === "returning") && !st.stay ? S.from : K.at); set("f-lt", st.phase === "returning" ? S.back : K.heading);
   set("f-to", st.next ? nm(st.next) : st.phase === "returning" ? S.pole : "–");
   set("f-n", fill(K.doneV, { n: st.visited, all: tr.stops.length }));
   const label = fill(K.scrubAt, { ...v, date: fill(K.dateF, { d: c.d }), time: hm(t, off) });
@@ -22,7 +23,7 @@ function paint() {
   $("scrub-x").hidden = live;
   set("list-p", fill(K.listP, v));
   tr.stops.forEach((s, i) => {
-    const r = rows[i], k = stateOf(st, s, i, t), time = clockAt(s.at, off).hm;
+    const r = rows[i], k = stateOf(st, i), time = clockAt(s.at, off).hm;
     if (r._k !== k + time) { r._k = k + time; r.className = k; r.cells[0].innerHTML = nm(s); r.cells[2].textContent = time; r.cells[3].innerHTML = S.st[k]; }
     r.classList.toggle("mine", s.id === city.id);
   });

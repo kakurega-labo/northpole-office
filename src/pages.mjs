@@ -77,7 +77,7 @@ export const pages = {
     return `<section class="coat phead track"><canvas class="snow" aria-hidden="true"></canvas><div class="wrap">${crumbs(ctx, "tracker")}</div><div class="wrap hero-in">
  <div class="hero-text"><h1>${t.nav.tracker}</h1><p class="lead">${T.lead}</p>
  <div class="pick"><label for="city">${T.city}</label>${citySelect(t, "city")}<small>${T.cityHint}</small></div>
- <dl class="facts"><div><dt>${T.eta}</dt><dd id="f-eta"></dd></div><div><dt>${T.at}</dt><dd id="f-at"></dd></div><div><dt>${T.heading}</dt><dd id="f-to"></dd></div><div><dt>${T.done}</dt><dd id="f-n"></dd></div></dl></div>
+ <dl class="facts"><div><dt>${T.eta}</dt><dd id="f-eta"></dd></div><div><dt id="f-la">${T.at}</dt><dd id="f-at"></dd></div><div><dt id="f-lt">${T.heading}</dt><dd id="f-to"></dd></div><div><dt>${T.done}</dt><dd id="f-n"></dd></div></dl></div>
  <figure class="globe">${globe(t)}</figure></div>
 <div class="belt scrub"><div class="wrap"><label for="scrub">${T.scrub}</label><input type="range" id="scrub" min="0" max="1620" step="1" value="0"><div class="scrub-row"><output id="scrub-o" for="scrub">${T.scrubLive}</output><button type="button" class="tool" id="scrub-x" hidden>${T.scrubNow}</button></div></div></div>
 </section><p class="sr" id="live" aria-live="polite"></p>
@@ -154,7 +154,7 @@ export const pages = {
     const { t } = ctx, N = t.news, no = N.items.length - i, [older, newer] = [N.items[i + 1], N.items[i - 1]];
     const team = t.dept[n.by || { alert: "home", run: "tracker", mail: "letter", shop: "home", deer: "reindeer" }[n.c]];
     const meta = `<dl class="pmeta"><div><dt>${t.ui.updated}</dt><dd><time datetime="${n.from}">${n.d}</time></dd></div><div><dt>${t.ui.dept}</dt><dd>${team}</dd></div><div><dt>${N.cat}</dt><dd>${N.cats[n.c]}</dd></div><div><dd>${N.num.replace("{n}", no)}</dd></div></dl>`;
-    return `${pageHead(ctx, "article", n.h, "", "", meta)}${twoCol(ctx, "article", `<div class="soon" data-until="${n.from}" hidden><p class="lead">${N.soon}</p></div><article class="art" data-from="${n.from}">${n.p.map((p) => `<p>${p}</p>`).join("")}${n.table ? `<table class="plain-t"><thead><tr>${(n.th || [t.tracker.th[0], t.tracker.th[2]]).map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${n.table.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join("")}</tbody></table>` : ""}${n.to ? more(ctx.href(n.to), t.readMore[n.to] || t.nav[n.to]) : ""}</article>
+    return `${pageHead(ctx, "article", n.h, "", "", meta)}${twoCol(ctx, "article", `<div class="soon" data-until="${n.from}" hidden><p class="lead">${N.soon}</p></div><article class="art" data-from="${n.from}">${n.p.map((p) => `<p>${p}</p>`).join("")}${n.table ? `<table class="plain-t"><thead><tr>${(n.th || [t.tracker.th[0], t.tracker.th[2]]).map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${n.table.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join("")}</tbody></table>` : ""}${n.to ? more(ctx.href(n.to) + (n.hash || ""), t.readMore[n.to] || t.nav[n.to]) : ""}</article>
 <nav class="pager" aria-label="${N.h}">${older ? `<a href="${ctx.article(older.id)}"><small>${N.prev}</small><span>${older.h}</span></a>` : "<span></span>"}${newer ? `<a data-from="${newer.from}" href="${ctx.article(newer.id)}"><small>${N.next}</small><span>${newer.h}</span></a>` : ""}</nav>${more(ctx.href("news"), N.back)}`, "", team)}`;
   },
 

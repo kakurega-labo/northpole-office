@@ -58,20 +58,22 @@ function along(a, b, f) {
 }
 const POLE = { id: "pole", lat: 90, lon: 0 };
 
-/** 現在の状態 / current state */
+/** 到着後に都市へとどまる時間。次の区間の4分の1、長くても5分 / how long he stays before flying on */
+const stayFor = (leg) => Math.min(leg / 4, 5 * MIN);
+
+/** 現在の状態。stay が true なら訪問中、false なら移動中 / current state; stay = visiting, otherwise en route */
 export function status(t) {
   const tr = seasonOf(t), S = tr.stops, n = S.length;
   if (t < tr.takeoff) return { phase: "waiting", tr, visited: 0, pos: POLE, prev: null, next: S[0] };
   if (t >= tr.home) return { phase: "done", tr, visited: n, pos: POLE, prev: S[n - 1], next: null };
   let i = S.findIndex((s) => s.at > t);
   if (i === -1) {
-    const last = S[n - 1], f = (t - last.at) / (tr.home - last.at);
-    return { phase: "returning", tr, visited: n, prev: last, next: null, pos: along(last, POLE, f) };
+    const last = S[n - 1], leg = tr.home - last.at, w = stayFor(leg), f = Math.max(0, (t - last.at - w) / (leg - w));
+    return { phase: "returning", tr, visited: n, stay: t - last.at < w, prev: last, next: null, pos: along(last, POLE, f) };
   }
   const a = i ? S[i - 1] : { ...POLE, lon: S[0].lon, at: tr.takeoff }, b = S[i];
-  // 各都市で少しとどまってから、次へ飛ぶ / linger a little, then fly on
-  const raw = (t - a.at) / (b.at - a.at), f = Math.max(0, (raw - 0.25) / 0.75);
-  return { phase: "flying", tr, visited: i, prev: i ? S[i - 1] : null, next: b, pos: along(a, b, f) };
+  const leg = b.at - a.at, w = i ? stayFor(leg) : 0, f = Math.max(0, (t - a.at - w) / (leg - w));
+  return { phase: "flying", tr, visited: i, stay: t - a.at < w, prev: i ? S[i - 1] : null, next: b, pos: along(a, b, f) };
 }
 
 /* ---------- 窓口の期間 / opening days ----------
