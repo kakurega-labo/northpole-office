@@ -112,7 +112,8 @@ export const icon = (k) => `<svg class="ico" viewBox="0 0 64 64" aria-hidden="tr
 
 export const ui = (k) => `<svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${{
   home: `<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>`,
-  map: `<circle cx="12" cy="12" r="9"/><path d="M12 12V5M12 12l4 3"/>`,
+  map: `<path d="M12 21.500C8.500 17.800 5 14 5 10a7 7 0 0 1 14 0c0 4-3.500 7.800-7 11.500z"/><circle cx="12" cy="10" r="2.500"/>`,
+  time: `<circle cx="12" cy="12" r="9"/><path d="M12 12V6.500M12 12l4 2.500"/>`,
   pen: `<path d="M4 6h16v12H4zM4 7l8 6 8-6"/>`,
   ask: `<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.300-1 .8-1 1.500M12 17h.01"/>`,
   menu: `<path d="M4 7h16M4 12h16M4 17h16"/>`,

@@ -54,7 +54,7 @@ export function crumbs(ctx, page, last) {
 /** 下層ページの見出し。パンくず、題名、更新日、担当 / page header with breadcrumb, title, date and team */
 export function pageHead(ctx, page, h, lead, extra = "", metaRow = "") {
   const { t } = ctx, team = t.dept[page] || t.dept.news;
-  return `<section class="coat phead"><div class="wrap">${crumbs(ctx, page, page === "article" ? h : "")}<h1>${h}</h1>${lead ? `<p class="lead">${lead}</p>` : ""}${extra}${metaRow || `<dl class="pmeta"><div><dt>${t.ui.updated}</dt><dd>${UPDATED[t.lang]}</dd></div><div><dt>${t.ui.dept}</dt><dd>${team}</dd></div></dl>`}</div></section>`;
+  return `<section class="coat phead"><div class="wrap">${crumbs(ctx, page, page === "article" ? h : "")}<h1>${h}</h1>${lead ? `<p class="lead">${lead}</p>` : ""}${extra}${metaRow || `<dl class="pmeta"><div><dt>${t.ui.updated}</dt><dd${page === "news" ? " data-newest" : ""}>${UPDATED[t.lang]}</dd></div><div><dt>${t.ui.dept}</dt><dd>${team}</dd></div></dl>`}</div></section>`;
 }
 export function inquiry(ctx, page, team) {
   const { t } = ctx, d = team || t.dept[page] || t.dept.news;

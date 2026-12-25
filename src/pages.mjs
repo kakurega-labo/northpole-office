@@ -152,9 +152,9 @@ export const pages = {
 
   article(ctx, n, i) {
     const { t } = ctx, N = t.news, no = N.items.length - i, [older, newer] = [N.items[i + 1], N.items[i - 1]];
-    const team = { alert: t.dept.home, run: t.dept.tracker, mail: t.dept.letter, shop: t.about.org[2][0], deer: t.dept.reindeer }[n.c];
+    const team = t.dept[n.by || { alert: "home", run: "tracker", mail: "letter", shop: "home", deer: "reindeer" }[n.c]];
     const meta = `<dl class="pmeta"><div><dt>${t.ui.updated}</dt><dd><time datetime="${n.from}">${n.d}</time></dd></div><div><dt>${t.ui.dept}</dt><dd>${team}</dd></div><div><dt>${N.cat}</dt><dd>${N.cats[n.c]}</dd></div><div><dd>${N.num.replace("{n}", no)}</dd></div></dl>`;
-    return `${pageHead(ctx, "article", n.h, "", "", meta)}${twoCol(ctx, "article", `<div class="soon" data-until="${n.from}" hidden><p class="lead">${N.soon}</p></div><article class="art" data-from="${n.from}">${n.p.map((p) => `<p>${p}</p>`).join("")}${n.table ? `<table class="plain-t"><thead><tr><th scope="col">${t.tracker.th[0]}</th><th scope="col">${t.tracker.th[2]}</th></tr></thead><tbody>${n.table.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join("")}</tbody></table>` : ""}${n.to ? more(ctx.href(n.to), t.readMore[n.to] || t.nav[n.to]) : ""}</article>
+    return `${pageHead(ctx, "article", n.h, "", "", meta)}${twoCol(ctx, "article", `<div class="soon" data-until="${n.from}" hidden><p class="lead">${N.soon}</p></div><article class="art" data-from="${n.from}">${n.p.map((p) => `<p>${p}</p>`).join("")}${n.table ? `<table class="plain-t"><thead><tr>${(n.th || [t.tracker.th[0], t.tracker.th[2]]).map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${n.table.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join("")}</tbody></table>` : ""}${n.to ? more(ctx.href(n.to), t.readMore[n.to] || t.nav[n.to]) : ""}</article>
 <nav class="pager" aria-label="${N.h}">${older ? `<a href="${ctx.article(older.id)}"><small>${N.prev}</small><span>${older.h}</span></a>` : "<span></span>"}${newer ? `<a data-from="${newer.from}" href="${ctx.article(newer.id)}"><small>${N.next}</small><span>${newer.h}</span></a>` : ""}</nav>${more(ctx.href("news"), N.back)}`, "", team)}`;
   },
 

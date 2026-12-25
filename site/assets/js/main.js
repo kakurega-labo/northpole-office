@@ -90,6 +90,8 @@ function news() {
   const t = now();
   const cat = document.querySelector("[name=cat]:checked")?.value || "";
   document.querySelectorAll("[data-from]").forEach((e) => (e.hidden = t < Date.parse(e.dataset.from) || (cat && e.dataset.cat && e.dataset.cat !== cat)));
+  const top = document.querySelector("[data-newest]"), last = [...document.querySelectorAll(".newsl [data-from]")].find((e) => t >= Date.parse(e.dataset.from)); // 一覧の更新日は、最新の記事に合わせる
+  if (top && last) top.textContent = last.querySelector("time").textContent;
   document.querySelectorAll("[data-until]").forEach((e) => (e.hidden = t >= Date.parse(e.dataset.until)));
   document.querySelectorAll("[data-limit]").forEach((u) => { let n = 0; [...u.children].forEach((e) => { if (!e.hidden && ++n > +u.dataset.limit) e.hidden = true; }); });
 }
