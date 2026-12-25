@@ -153,7 +153,9 @@ input:is([type=search],[type=text],[type=email]),textarea{width:100%;min-height:
 :is(input:is([type=search],[type=text],[type=email]),textarea,select):focus{outline:0;border-color:var(--edge)}
 input[type=range]:focus-visible{outline:0}input[type=range]:focus-visible::-webkit-slider-thumb{border-color:#fff}input[type=range]:focus-visible::-moz-range-thumb{border-color:#fff}
 ::placeholder{color:#74656A;opacity:1}
-.inline{display:flex;gap:10px;max-width:620px}.inline input{flex:1}.inline .btn{flex:none}
+/* 入力欄とボタンが1つにつながった形。ヘッダーの検索と同じ / field and button joined, as in the header */
+.inline{display:flex;max-width:620px}.inline input{flex:1;min-width:0;border-radius:var(--r) 0 0 var(--r)}.inline .btn{flex:none;background:var(--ink);border-radius:0 var(--r) var(--r) 0}.inline .btn:hover{background:var(--ink-2);text-decoration:none}.inline .btn:active{transform:none}
+:is(.inline,.hsearch) button{margin-left:-1px}:is(.inline,.hsearch) input:focus{position:relative;z-index:1}
 
 /* ---------- 手続き ---------- */
 .svc{border-top:0}.svc li{padding:22px 0;border-bottom:2px solid var(--line)}.svc li:first-child{padding-top:0}.svc h3 a{display:inline-flex;align-items:center;gap:.7em}.svc h3+p{margin-top:.3em}.svc dl{display:flex;flex-wrap:wrap;gap:6px 30px;margin-top:.7em;font-size:1rem}.svc dl div{display:flex;gap:.8em;align-items:center}.svc dt,.deflist dt{font-weight:700}.svc dt{color:var(--coat-d)}
